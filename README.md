@@ -1,128 +1,43 @@
-# 🌿 Plant Leaf Disease Detection and Cure Recommendations
+# Leaf Lab
 
-A Deep Learning-based web application that identifies plant leaf diseases from images and suggests cures including prevention tips, Ayurvedic remedies, and recommended medicines.
+Leaf Lab is the redesign of Plant Disease Detection and Cure Recommendation. Use it to preview
+a leaf photo, try an illustrated result, or search the disease library. The experimental local
+API runs the pinned 51-class TFLite model when explicitly enabled.
 
----
+## Run locally
 
-## 📸 Demo
-
-🖼️ Upload a plant leaf image → 🔍 Get disease prediction → 💊 View cure suggestions
-**[Live Demo](#)** (Add your deployed link here)
-
----
-
-## 🚀 Features
-
-* 🔬 Detects multiple plant leaf diseases with high accuracy.
-* 🌱 Covers major crops: Tomato, Potato, Apple, Strawberry, etc.
-* 🧠 Uses Transfer Learning (EfficientNet, MobileNet, etc.)
-* 💊 Recommends cures, including:
-
-  * Prevention tips
-  * Ayurvedic/natural remedies
-  * English medicines/pesticides
-* 💾 MongoDB integration for storing contact queries.
-* 🌐 Clean, responsive UI with HTML, CSS, and JS.
-
----
-
-## 🗂️ Project Structure
-
-```
-Plant-Leaf-Disease-Detection/
-├── frontend/                # Web UI (HTML/CSS/JS)
-├── backend/                 # Flask API for predictions
-│   ├── app.py               # Main Flask app
-│   ├── model/               # Saved model files (.h5 or TFLite)
-├── Notebooks/              # Jupyter notebooks for training
-├── Disease_Info/           # HTML pages with disease cures
-├── requirements.txt
-└── README.md
-```
-
----
-
-## ⚙️ Installation Guide
-
-### 🔧 Prerequisites
-
-* Python 3.7+
-* pip
-* MongoDB
-* Flask
-* (Optional) Virtualenv
-
-### 🖥️ Backend Setup
+Use Node.js 22.12 or newer. From the repository root on the `redesign` branch:
 
 ```bash
-git clone https://github.com/YourUsername/Plant-Leaf-Disease-Detection.git
-cd Plant-Leaf-Disease-Detection/backend
-pip install -r ../requirements.txt
+cd web
+npm ci
+npm run dev
 ```
 
-### ▶️ Run Flask Server
+Open [Leaf Lab on localhost](http://localhost:5173). The illustrated sample and library work with
+the frontend alone. For real local analysis, follow the [API setup](api/README.md), which covers
+Windows Command Prompt, PowerShell, macOS, and Linux. See the [frontend guide](web/README.md)
+for test commands and care guide review status.
 
-```bash
-python app.py
-```
+The redesign uses the TFLite file in `saved_models/`. The original notebooks and Flask application
+are retained in this repository. The [baseline audit](docs/baseline/README.md) documents which
+training and evaluation records correspond to each run.
 
-Make sure MongoDB is running locally or update your `.env` with remote URI.
+## Research
 
-### 🌐 Frontend Setup
+Aditya Yadav, Adnan Riyaz and Snehlata. **Plant Disease Detection Using CNN and Keras Tuner: A
+Deep Learning-Based Approach**. 2025 IEEE 6th India Council International Subsections Conference
+(INDISCON). DOI `10.1109/INDISCON66021.2025.11252071`.
+[View paper on IEEE Xplore](https://doi.org/10.1109/INDISCON66021.2025.11252071)
 
-* Navigate to `frontend/` folder.
-* Open `index.html` in browser or deploy using GitHub Pages/Netlify.
+The study uses a convolutional neural network tuned with Keras Tuner for leaf-image classification.
+The exact training archive and split membership for the local serving artifact are unavailable in
+the repository. The audit records historical notebook claims with their respective runs.
 
----
+## Project credits and support
 
-## 🧪 Model Training (Optional)
+Aditya Yadav and Adnan Riyaz contributed to the project. Dr. Snehlata was the academic mentor.
 
-Inside `Notebooks/` you’ll find:
-
-* Dataset loading and preprocessing
-* Training with class weights and tuning
-* Model evaluation and export
-
-Use EfficientNetB4, MobileNetV3, etc., for best performance.
-
----
-
-## 🌿 Sample Classes Covered
-
-* Tomato — Early Blight, Late Blight, Healthy
-* Apple — Scab, Black Rot, Cedar Rust
-* Potato — Late Blight, Early Blight, Healthy
-
-> See [`Disease_Info/`](./Disease_Info/) for detailed disease cures.
-
----
-
-## 📬 Contact Form Integration
-
-All user queries are saved in:
-
-* MongoDB Database: `PlantLeafDiseaseDB`
-* Collection: `contacts`
-
-Update `app.py` with your Mongo URI or environment credentials in `.env`.
-
----
-
-## 🧑‍💻 Contributors
-
-* 👨‍🔬 **Aditya Yadav** — [GitHub](https://github.com/Adi3042), [LinkedIn](https://www.linkedin.com/in/datascientist-aditya/)
-* 👨‍🔬 **Adnan Riyaz** — [GitHub](https://github.com/adnandata7), [LinkedIn](https://www.linkedin.com/in/datascientist-adnan)
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## ⭐ Support & Feedback
-
-If you like this project, leave a ⭐ on GitHub!
-For feedback or issues, create a [GitHub issue](https://github.com/YourUsername/Plant-Leaf-Disease-Detection/issues).
-
+For software issues, share reproduction steps and your browser and device in the public issue tracker.
+Leave private photos, personal details, and credentials out of your report.
+[Open GitHub issues](https://github.com/Adi3042/Plant_Disease_Detection_and_Cure_Recommendation/issues)
