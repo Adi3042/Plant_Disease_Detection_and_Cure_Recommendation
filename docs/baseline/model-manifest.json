@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "audit_milestone": "v0.1",
+  "artifact_version": "legacy-b97ac84e1757",
+  "source_commit": "1d57c74783654be98ebd44896018aae021232edd",
+  "path": "saved_models/Disease_Classifier.tflite",
+  "git_blob": "b97ac84e17573e42389318215104ef5353fd1d28",
+  "size_bytes": 5136376,
+  "sha256": "54e096165e0b9ba2dc36a54b19a1bd6fc9e7db7177ea03c2ee6580dfb830ef51",
+  "lineage": {
+    "first_tracked_commit": "100845216dba68d768cbaddaaafab0017e6f0023",
+    "notebook_path": "Notebooks/Model Building.ipynb",
+    "keras_checkpoint_path": "saved_models/Disease_Classifier.keras",
+    "converter": "TensorFlow 2.13.0",
+    "optimization": "Optimize.DEFAULT",
+    "flatbuffer_schema_version": 3,
+    "minimum_runtime_metadata": "2.4.0",
+    "embedded_label_file": false,
+    "export_link": "matching commit, notebook path, export size and conversion metadata",
+    "byte_identical_reexport": "not_run"
+  },
+  "signature": "serving_default",
+  "input": {
+    "name": "serving_default_input_1:0",
+    "signature_key": "input_1",
+    "index": 0,
+    "shape": [
+      1,
+      128,
+      128,
+      3
+    ],
+    "shape_signature": [
+      -1,
+      128,
+      128,
+      3
+    ],
+    "dtype": "float32",
+    "layout": "NHWC",
+    "quantized": false,
+    "legacy_preprocessing": {
+      "color_mode": "RGB",
+      "resize": [
+        128,
+        128
+      ],
+      "resampling": "Pillow default for RGB (bicubic)",
+      "pixel_range": [
+        0,
+        255
+      ],
+      "divide_by_255": false,
+      "apply_exif_orientation": false
+    }
+  },
+  "output": {
+    "name": "StatefulPartitionedCall:0",
+    "signature_key": "dense_1",
+    "index": 182,
+    "shape": [
+      1,
+      51
+    ],
+    "shape_signature": [
+      -1,
+      51
+    ],
+    "dtype": "float32",
+    "quantized": false,
+    "semantics": "softmax scores",
+    "calibrated": false,
+    "legacy_selection": "argmax"
+  },
+  "runtime_probe": {
+    "platform": "Linux x86_64",
+    "python": "3.12.16",
+    "package": "ai-edge-litert",
+    "version": "2.5.0",
+    "cpu_threads": 1,
+    "delegate_modes": [
+      "none",
+      "default CPU XNNPACK"
+    ],
+    "production_runtime_pinned": false,
+    "legacy_runtime": {
+      "package": "tensorflow-cpu",
+      "version": "2.13.0",
+      "python": "3.9.25",
+      "pillow": "8.2.0"
+    },
+    "litert_pillow": "13.0.0",
+    "synthetic_inputs": 4,
+    "input_bytes_match": true,
+    "top_index_matches": true,
+    "max_absolute_score_delta": {
+      "litert_default_vs_legacy_default": 0.0982348620891571,
+      "both_without_delegate": 1.1920928955078125e-07,
+      "litert_without_delegate_vs_legacy_default": 0.021149039268493652
+    },
+    "default_litert_flat_gray_top_score": 0.8592438101768494
+  },
+  "label_evidence": {
+    "legacy_list": "utils.py",
+    "notebook_saved_output": "Notebooks/Model Building.ipynb:91-141",
+    "exact_order_match": true,
+    "independent_labeled_fixtures": "not_run"
+  },
+  "ordered_classes": [
+    {
+      "index": 0,
+      "legacy_label": "Apple Black Rot"
+    },
+    {
+      "index": 1,
+      "legacy_label": "Apple Scab"
+    },
+    {
+      "index": 2,
+      "legacy_label": "Blueberry Healthy"
+    },
+    {
+      "index": 3,
+      "legacy_label": "Cedar Apple"
+    },
+    {
+      "index": 4,
+      "legacy_label": "Cherry Healthy"
+    },
+    {
+      "index": 5,
+      "legacy_label": "Cherry Powdery Mildew"
+    },
+    {
+      "index": 6,
+      "legacy_label": "Corn (maize) Cercospora leaf spot"
+    },
+    {
+      "index": 7,
+      "legacy_label": "Corn (maize) Healthy"
+    },
+    {
+      "index": 8,
+      "legacy_label": "Corn (maize) Northern Leaf Blight"
+    },
+    {
+      "index": 9,
+      "legacy_label": "Corn (maize) Rust"
+    },
+    {
+      "index": 10,
+      "legacy_label": "Grape Black Measles"
+    },
+    {
+      "index": 11,
+      "legacy_label": "Grape Black Rot"
+    },
+    {
+      "index": 12,
+      "legacy_label": "Grape Healthy"
+    },
+    {
+      "index": 13,
+      "legacy_label": "Grape Leaf Blight"
+    },
+    {
+      "index": 14,
+      "legacy_label": "Healthy Apple"
+    },
+    {
+      "index": 15,
+      "legacy_label": "Orange Black Spot"
+    },
+    {
+      "index": 16,
+      "legacy_label": "Orange Canker"
+    },
+    {
+      "index": 17,
+      "legacy_label": "Orange Fresh"
+    },
+    {
+      "index": 18,
+      "legacy_label": "Orange Grenning"
+    },
+    {
+      "index": 19,
+      "legacy_label": "Orange Haunglongbing"
+    },
+    {
+      "index": 20,
+      "legacy_label": "Peach Bacterial Spot"
+    },
+    {
+      "index": 21,
+      "legacy_label": "Peach Healthy"
+    },
+    {
+      "index": 22,
+      "legacy_label": "Pepper Bell Bacterial Spot"
+    },
+    {
+      "index": 23,
+      "legacy_label": "Pepper Bell Healthy"
+    },
+    {
+      "index": 24,
+      "legacy_label": "Potato Early Blight"
+    },
+    {
+      "index": 25,
+      "legacy_label": "Potato Healthy"
+    },
+    {
+      "index": 26,
+      "legacy_label": "Potato Late Blight"
+    },
+    {
+      "index": 27,
+      "legacy_label": "Raspberry Healthy"
+    },
+    {
+      "index": 28,
+      "legacy_label": "Rice Bacterial Blight"
+    },
+    {
+      "index": 29,
+      "legacy_label": "Rice Blast"
+    },
+    {
+      "index": 30,
+      "legacy_label": "Rice Brownspot"
+    },
+    {
+      "index": 31,
+      "legacy_label": "Rice Tungro"
+    },
+    {
+      "index": 32,
+      "legacy_label": "Soybean Healthy"
+    },
+    {
+      "index": 33,
+      "legacy_label": "Squash Powdery Mildew"
+    },
+    {
+      "index": 34,
+      "legacy_label": "Strawberry Healthy"
+    },
+    {
+      "index": 35,
+      "legacy_label": "Strawberry Leaf Scorch"
+    },
+    {
+      "index": 36,
+      "legacy_label": "Sugarcane Healthy"
+    },
+    {
+      "index": 37,
+      "legacy_label": "Sugarcane Mosaic"
+    },
+    {
+      "index": 38,
+      "legacy_label": "Sugarcane RedRot"
+    },
+    {
+      "index": 39,
+      "legacy_label": "Sugarcane Rust"
+    },
+    {
+      "index": 40,
+      "legacy_label": "Sugarcane Yellow"
+    },
+    {
+      "index": 41,
+      "legacy_label": "Tomato Bacterial Spot"
+    },
+    {
+      "index": 42,
+      "legacy_label": "Tomato Early Blight"
+    },
+    {
+      "index": 43,
+      "legacy_label": "Tomato Healthy"
+    },
+    {
+      "index": 44,
+      "legacy_label": "Tomato Late Blight"
+    },
+    {
+      "index": 45,
+      "legacy_label": "Tomato Leaf Mold"
+    },
+    {
+      "index": 46,
+      "legacy_label": "Tomato Mosaic Virus"
+    },
+    {
+      "index": 47,
+      "legacy_label": "Tomato Septoria Leaf Spot"
+    },
+    {
+      "index": 48,
+      "legacy_label": "Tomato Spider Mites"
+    },
+    {
+      "index": 49,
+      "legacy_label": "Tomato Target Spot"
+    },
+    {
+      "index": 50,
+      "legacy_label": "Tomato Yellow Leaf Curl Virus"
+    }
+  ],
+  "public_accuracy_verified": false,
+  "uncertainty_threshold_verified": false,
+  "live_inference_ready": false
+}

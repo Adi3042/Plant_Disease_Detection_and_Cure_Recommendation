@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "audit_milestone": "v0.1",
+  "source_commit": "1d57c74783654be98ebd44896018aae021232edd",
+  "archive": {
+    "location": null,
+    "status": "exact training archive absent from pinned Git tree",
+    "notebook_directory": "Dataset/train",
+    "annotation_scheme": "Keras inferred class indices from subdirectory names",
+    "image_manifest": null,
+    "exact_split_membership": null,
+    "recorded_split_policy": {
+      "unit": "batches",
+      "train_fraction": 0.8,
+      "validation_fraction": 0.1,
+      "test_fraction": 0.1,
+      "batch_size": 32,
+      "partition_shuffle_buffer": 10000,
+      "partition_shuffle_seed": 12,
+      "initial_directory_shuffle_seed": null,
+      "explicit_frozen_membership": false
+    }
+  },
+  "public_dataset_context": {
+    "path": "Dataset.txt",
+    "git_blob": "f794a20cd922fe4ba948e50ff6b2a3e5c167c6c3",
+    "size_bytes": 85,
+    "catalog_url": "https://www.tensorflow.org/datasets/catalog/plant_village",
+    "images": 54303,
+    "categories": 38,
+    "linked_to_exact_export_archive": false
+  },
+  "notebooks": [
+    {
+      "path": "Notebooks/Model Building.ipynb",
+      "git_blob": "f077521ff2c437cd736e4203412a5c5beb151312",
+      "size_bytes": 5114217,
+      "role": "serving-export evidence",
+      "images_reported": 28041,
+      "classes_reported": 51,
+      "notebook_json_valid": false,
+      "keras_test_accuracy_pct_reported": 98.56,
+      "tflite_test_accuracy_pct_reported": 98.31
+    },
+    {
+      "path": "Notebooks/Model Building copy.ipynb",
+      "git_blob": "a801c7b9b7fbc90f1f2db633b65dfdc974bb7de3",
+      "size_bytes": 3871007,
+      "role": "separate run",
+      "images_reported": 61486,
+      "classes_reported": 39,
+      "test_accuracy_pct_reported": 98.56
+    },
+    {
+      "path": "Notebooks/Training Final Data.ipynb",
+      "git_blob": "a4de35539e7417a88784695bc90154116f18bc83",
+      "size_bytes": 4344206,
+      "role": "separate run",
+      "images_reported": 61486,
+      "classes_reported": 39,
+      "test_accuracy_pct_reported": 99.39
+    },
+    {
+      "path": "Training Final Data.ipynb",
+      "git_blob": "a4de35539e7417a88784695bc90154116f18bc83",
+      "size_bytes": 4344206,
+      "role": "same Git blob as Notebooks/Training Final Data.ipynb"
+    },
+    {
+      "path": "Notebooks/ModelTraining.ipynb",
+      "git_blob": "f313df9ccf682ff5bc7890af442b25e7281b5915",
+      "size_bytes": 2368712,
+      "role": "separate run",
+      "train_images_reported": 33190,
+      "validation_images_reported": 8286,
+      "classes_reported": 32
+    }
+  ],
+  "preserved_model_artifacts": [
+    {
+      "path": "saved_models/Disease_Classifier.h5",
+      "git_blob": "7db1c9f12e7abd0d71169adf478319b97dde35a1",
+      "size_bytes": 40909208
+    },
+    {
+      "path": "saved_models/Disease_Classifier.keras",
+      "git_blob": "fd9e253610be46cfc1caab85f0c5660d8386db90",
+      "size_bytes": 41107909
+    },
+    {
+      "path": "saved_models/Disease_Classifier.tflite",
+      "git_blob": "b97ac84e17573e42389318215104ef5353fd1d28",
+      "size_bytes": 5136376
+    },
+    {
+      "path": "saved_models/Plant_Disease_MobileNetV2_tuning.h5",
+      "git_blob": "b9d3229435c568d774154a0523cebc35018b2f2a",
+      "size_bytes": 72409448
+    }
+  ],
+  "independent_verification_fixtures": {
+    "status": "unavailable",
+    "image_count": 0,
+    "required_metadata": [
+      "permission",
+      "independent expected label or out-of-scope tag",
+      "source",
+      "checksum",
+      "relationship to original training archive when known"
+    ]
+  }
+}
