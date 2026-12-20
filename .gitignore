@@ -133,14 +133,8 @@ dmypy.json
 cython_debug/
 
 # Project folders to ignore
-with_augmentation/
-docs/
-saved_models/
 
 # Specific notebooks to ignore
-Notebooks/Model Building.ipynb
-Notebooks/Model Building copy.ipynb
-Notebooks/ModelTraining.ipynb
 
 # remove background video
 static/assets/plan2.mp4
