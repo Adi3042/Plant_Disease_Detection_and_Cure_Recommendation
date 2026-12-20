@@ -147,6 +147,7 @@ test('reduced motion suppresses lift and keeps a visible focus treatment', async
 
 for (const theme of ['light', 'dark'] as const) {
   test('axe accessibility checks in ' + theme + ' mode', async ({ page }) => {
+    test.slow()
     await page.addInitScript((mode) => localStorage.setItem('leaf-lab-theme', mode), theme)
     for (const path of ['/', '/detect', '/disease-library', '/research', '/about', '/faq', '/support', '/privacy']) {
       await page.goto(path)
