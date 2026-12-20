@@ -11,7 +11,6 @@ from api.model import Candidate, LeafModel, ModelClass
 from api.uploads import PHOTO_PIXELS, REQUEST_BYTES, UPLOAD_BYTES, prepare_pixels
 
 ENDPOINT = "/api/v1/predictions"
-HEADERS = {"Origin": "http://localhost:5173", "Cookie": "leaf_lab_session=fixture-session"}
 
 
 def make_photo(fmt="PNG", color="red", size=(8, 5), **kwargs):
@@ -32,35 +31,17 @@ class LocalModel:
         return Candidate(ModelClass("class-43", "Tomato Healthy", "tomato", True), .99, .80)
 
 
-class LocalAccounts:
-    origin = "http://localhost:5173"
-
-    async def session(self, token):
-        if token != "fixture-session":
-            raise service.AccountError(401, "sign_in_required")
-        return "user-id", "sample@example.test"
-
-
-@pytest.fixture(autouse=True)
-def mock_accounts(monkeypatch):
-    async def open_test_accounts():
-        return None, LocalAccounts()
-
-    monkeypatch.setattr(service, "open_accounts", open_test_accounts)
-
-
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setenv("LEAF_LAB_LOCAL_INFERENCE", "1")
     monkeypatch.setattr(service, "LeafModel", LocalModel)
     with TestClient(service.create_app(), client=("127.0.0.1", 50001)) as client:
-        client.headers.update(HEADERS)
         yield client
 
 
 def post_photo(client, image=None, mime="image/png", crop=None):
     files = {"image": ("local.jpg", make_photo() if image is None else image, mime)}
-    return client.post(ENDPOINT, headers=HEADERS, files=files, data={"crop_id": crop} if crop is not None else None)
+    return client.post(ENDPOINT, files=files, data={"crop_id": crop} if crop is not None else None)
 
 
 def assert_error(response, status, code):
@@ -203,13 +184,3 @@ def test_missing_catalog_keeps_local_predictions_available(monkeypatch):
         prediction = post_photo(client).json()
         assert prediction["status"] == "likely"
         assert prediction["guide_id"] is None
-
-
-def test_signed_out_and_unverified_requests_are_rejected_before_reading_photo(client, monkeypatch):
-    async def forbidden_read(_request):
-        raise AssertionError("Anonymous request reached upload parser")
-
-    monkeypatch.setattr(service, "read_upload", forbidden_read)
-    for value in ["", "leaf_lab_session=invalid-session"]:
-        response = client.post(ENDPOINT, content=b"not parsed", headers={**HEADERS, "Cookie": value})
-        assert_error(response, 401, "sign_in_required")

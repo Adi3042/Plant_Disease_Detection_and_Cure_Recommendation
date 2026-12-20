@@ -8,11 +8,8 @@ from typing import Literal
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
-from pymongo.errors import PyMongoError
-from starlette.middleware.sessions import SessionMiddleware
 from pydantic import BaseModel
 
-from .accounts import AccountError, open_accounts, require_account, router as accounts_router
 from .catalog import load_catalog
 from .model import CROPS, Candidate, LeafModel
 from .uploads import PhotoError, prepare_pixels, read_upload
@@ -81,29 +78,13 @@ def create_app() -> FastAPI:
                 app.state.catalog = await run_in_threadpool(load_catalog)
             except (OSError, ValueError) as error:
                 LOGGER.error("Could not load the guide catalog (%s)", type(error).__name__)
-        mongo = None
-        app.state.accounts = None
-        try:
-            mongo, app.state.accounts = await open_accounts()
-        except (ValueError, PyMongoError) as error:
-            LOGGER.error("Could not initialize accounts (%s)", type(error).__name__)
         try:
             yield
         finally:
-            if mongo is not None:
-                await mongo.close()
             app.state.model = None
             app.state.catalog = None
-            app.state.accounts = None
 
-    app = FastAPI(title="Leaf Lab API", version="0.6.0", lifespan=lifespan)
-    app.include_router(accounts_router)
-    if oauth_secret := os.environ.get("LEAF_LAB_OAUTH_SESSION_SECRET"):
-        app.add_middleware(
-            SessionMiddleware, secret_key=oauth_secret, session_cookie="leaf_lab_oauth",
-            max_age=600, path="/api/v1/account/google", same_site="lax",
-            https_only=os.environ.get("LEAF_LAB_WEB_ORIGIN", "").startswith("https://"),
-        )
+    app = FastAPI(title="Leaf Lab API", version="0.4.0", lifespan=lifespan)
 
     @app.get("/healthz")
     async def health():
@@ -111,22 +92,9 @@ def create_app() -> FastAPI:
 
     @app.get("/readyz")
     async def ready(request: Request):
-        if request.app.state.model is None or request.app.state.accounts is None:
+        if request.app.state.model is None:
             return _error(503, "service_unavailable", "Local analysis is unavailable.")
         return {"status": "ready", "model_version": request.app.state.model.version}
-
-    @app.exception_handler(AccountError)
-    async def account_error(_request: Request, error: AccountError):
-        messages = {
-            "sign_in_required": "Sign in to analyze an uploaded photo.",
-            "password_confirmation_failed": "The account password could not be confirmed.",
-            "invalid_request": "The password confirmation request was invalid.",
-        }
-        return _error(error.status, error.code, messages.get(error.code, "The account service is unavailable."))
-
-    @app.exception_handler(PyMongoError)
-    async def database_error(_request: Request, _error_details: PyMongoError):
-        return _error(503, "accounts_unavailable", "The account service is unavailable.")
 
     @app.post("/api/v1/predictions", response_model=Prediction)
     async def analyze(request: Request):
@@ -141,7 +109,6 @@ def create_app() -> FastAPI:
             return _error(429, "rate_limited", "Please wait a moment before analyzing another photo.")
         state.active_analyses += 1
         try:
-            await require_account(request)
             contents, mime_type, crop = await read_upload(request)
             if crop is not None and crop not in CROPS:
                 return _error(400, "invalid_crop", "Choose a crop from the list.")
@@ -152,8 +119,6 @@ def create_app() -> FastAPI:
             return JSONResponse(content=prediction.model_dump(), headers=NO_STORE)
         except PhotoError as error:
             return _error(error.status, error.code, str(error))
-        except (AccountError, PyMongoError):
-            raise
         except Exception as error:
             LOGGER.error("Could not complete analysis (%s)", type(error).__name__)
             return _error(503, "service_unavailable", "Analysis is temporarily unavailable. Try again.")
