@@ -510,3 +510,23 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; }
   .feature-card, .button { transition: none; }
   .button:active { transform: none; }
 }
+
+.publication-panel { max-width: 66rem; }
+.publication-panel cite { font-style: normal; }
+.paper-doi { overflow-wrap: anywhere; }
+.project-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 66rem;
+  align-items: start;
+  gap: 1rem;
+}
+.publication-panel + .project-panels { margin-top: 1rem; }
+.project-panels .info-panel { height: 100%; }
+.project-credits { display: grid; gap: .8rem; margin: .9rem 0 .4rem; }
+.project-credits dt { font-weight: 650; }
+.project-credits dd { margin: .15rem 0 0; color: var(--muted); }
+.questions details > .text-link { margin: 0 1rem .65rem; }
+@media (max-width: 46rem) {
+  .project-panels { grid-template-columns: minmax(0, 1fr); }
+}

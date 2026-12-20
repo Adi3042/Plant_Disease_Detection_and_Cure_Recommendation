@@ -1,4 +1,4 @@
-# Leaf Lab · v0.4
+# Leaf Lab · v0.5
 
 React, TypeScript, Vite, and Tailwind provide the responsive shell and photo workflow.
 Home and Detect offer a local preview, file and camera controls, and a clearly labeled illustrated sample.
@@ -33,6 +33,12 @@ An agronomic reviewer records their name and approval date before the maintainer
 `published`. Review the wording, regional relevance, class mapping, and photo attribution with the
 reviewer. The legacy image reuse manifest remains the record for pending legacy asset approvals.
 
+## Research and help
+
+Research links to the IEEE publication and explains the local model’s evidence and evaluation limits.
+About lists project roles. FAQ, Privacy, and Support cover local setup, photo handling, and how
+to use the public GitHub issue tracker. The current public support channel is GitHub issues.
+
 ## Verification
 
 ```bash
@@ -46,9 +52,8 @@ The suite covers shell routes and themes, keyboard access, reduced motion, reflo
 and 1440 CSS pixels, and automated axe checks in both themes. The prediction tests cover the
 sample, camera control, crop mismatch, retries, stale responses, and the possible-match result.
 
-On Linux with Node.js 24.24.0 and headless Chromium 158, the production build and 23 browser
-tests passed. A built-browser smoke test also exercised the real FastAPI and LiteRT path for a
-healthy match and crop mismatch. The illustrated sample rendered at 390 px in Dark mode.
+The project-page checks cover the publisher and support destinations, the FAQ navigation,
+and reflow and accessibility in both themes.
 
 Manual screen-reader, actual mobile camera, cross-browser, and browser-zoom tests remain in
 the release matrix.

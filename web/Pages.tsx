@@ -5,10 +5,14 @@ import {
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PhotoExample, PhotoPicker } from './PhotoPanel'
+import { catalog } from './catalog'
 
 const projectUrl = 'https://github.com/Adi3042/Plant_Disease_Detection_and_Cure_Recommendation'
 const paperTitle = 'Plant Disease Detection Using CNN and Keras Tuner: A Deep Learning-Based Approach'
-const paperUrl = 'https://doi.org/10.1109/INDISCON66021.2025.11252071'
+const paperDoi = '10.1109/INDISCON66021.2025.11252071'
+const paperUrl = 'https://doi.org/' + paperDoi
+const datasetUrl = 'https://www.tensorflow.org/datasets/catalog/plant_village'
+const baselineUrl = projectUrl + '/blob/redesign/docs/baseline/README.md'
 
 const homeLinks = [
   { to: '/disease-library', title: 'Disease Library', description: 'Search crops and leaf conditions.', Icon: BookOpenText },
@@ -66,10 +70,6 @@ function ContentPage({ title, intro, children }: { title: string; intro: string;
   )
 }
 
-function StatusCard({ children }: { children: ReactNode }) {
-  return <div className="info-panel">{children}</div>
-}
-
 export function Detect() {
   return (
     <ContentPage title="Detect" intro="Choose a clear photo of one leaf or try the illustrated sample.">
@@ -80,45 +80,88 @@ export function Detect() {
 
 export function Research() {
   return (
-    <ContentPage title="Research" intro="The published study behind the leaf-image classifier.">
-      <StatusCard>
+    <ContentPage title="Research" intro="The conference paper and the evidence behind Leaf Lab’s local classifier.">
+      <article className="info-panel publication-panel">
         <span className="feature-icon"><FileText size={23} aria-hidden="true" /></span>
-        <h2>{paperTitle}</h2>
-        <p>Aditya Yadav, Adnan Riyaz and Snehlata · 2025 IEEE INDISCON</p>
+        <h2><cite>{paperTitle}</cite></h2>
+        <p>Aditya Yadav, Adnan Riyaz and Snehlata</p>
+        <p>2025 IEEE 6th India Council International Subsections Conference (INDISCON)</p>
+        <p className="paper-doi">DOI {paperDoi}</p>
         <a className="button primary" href={paperUrl}>View paper on IEEE Xplore <ArrowUpRight size={17} aria-hidden="true" /></a>
-      </StatusCard>
+      </article>
+
+      <div className="project-panels">
+        <section className="info-panel">
+          <h2>Study approach</h2>
+          <p>The paper describes a convolutional neural network tuned with Keras Tuner to classify healthy and diseased leaves from images. The study describes its data in the context of PlantVillage.</p>
+          <p>The public TensorFlow Datasets catalog has 54,303 images in 38 categories. The repository audit treats that catalog as a separate source from the archive used for the local model export.</p>
+          <a className="text-link" href={datasetUrl}>PlantVillage catalog <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </section>
+        <section className="info-panel">
+          <h2>Local model evidence</h2>
+          <p>The notebook linked to the {catalog.classes.length}-class TFLite export records 28,041 images and an intended 80/10/10 split by batch. The exact training archive and split membership are missing from the repository.</p>
+          <p>Field performance and rejection of unsupported images still need independent testing. A model match is a starting point for checking a leaf.</p>
+          <a className="text-link" href={baselineUrl}>Model and dataset audit <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </section>
+      </div>
     </ContentPage>
   )
 }
 
 export function About() {
   return (
-    <ContentPage title="About" intro="Leaf Lab is a redesign around an existing plant disease classifier.">
-      <StatusCard>
-        <span className="feature-icon"><Sprout size={23} aria-hidden="true" /></span>
-        <h2>Project contributors</h2>
-        <p>Aditya Yadav and Adnan Riyaz developed the project. Dr. Snehlata was the academic mentor.</p>
-        <Link className="text-link" to="/research">See the research citation <ArrowRight size={16} aria-hidden="true" /></Link>
-      </StatusCard>
+    <ContentPage title="About" intro="Leaf Lab helps you compare a leaf photo with the classifier’s supported labels.">
+      <div className="project-panels">
+        <section className="info-panel">
+          <span className="feature-icon"><Sprout size={23} aria-hidden="true" /></span>
+          <h2>Project credits</h2>
+          <dl className="project-credits">
+            <div><dt>Project contributors</dt><dd>Aditya Yadav and Adnan Riyaz</dd></div>
+            <div><dt>Academic mentor</dt><dd>Dr. Snehlata</dd></div>
+          </dl>
+          <Link className="text-link" to="/research">See the paper citation <ArrowRight size={16} aria-hidden="true" /></Link>
+        </section>
+        <section className="info-panel">
+          <h2>What you can explore</h2>
+          <p>Try the illustrated result or browse {catalog.classes.length} leaf labels across {catalog.crops.length} crops. If a reviewed guide is pending, the library points you to related entries or a local plant adviser.</p>
+          <Link className="text-link" to="/disease-library">Browse the disease library <ArrowRight size={16} aria-hidden="true" /></Link>
+        </section>
+      </div>
     </ContentPage>
   )
 }
 
 export function Faq() {
   return (
-    <ContentPage title="FAQ" intro="Tips for choosing and previewing a leaf photo.">
+    <ContentPage title="FAQ" intro="Get help with leaf photos, local analysis, and results.">
       <div className="questions">
         <details open>
           <summary>How should I frame the leaf?</summary>
-          <p>Use good light, center one leaf, and keep its surface in focus. A plain background makes framing easier.</p>
+          <p>Use good light, center one leaf, and keep the affected area in focus. A plain background makes framing easier.</p>
         </details>
         <details>
           <summary>Which photo formats can I use?</summary>
-          <p>Choose one JPEG, PNG, or WebP photo up to 10 MB.</p>
+          <p>Choose one still JPEG, PNG, or WebP photo up to 10 MB. Local analysis also limits photos to 20 megapixels.</p>
         </details>
         <details>
-          <summary>Can I get a prediction yet?</summary>
-          <p>Try the illustrated sample to see the result layout. If you run Leaf Lab locally, you can enable experimental analysis for model verification.</p>
+          <summary>Why is analysis unavailable?</summary>
+          <p>Real analysis requires the opted-in local API. Open the setup guide if you’re running Leaf Lab on your computer, or use the illustrated sample in Detect.</p>
+          <a className="text-link" href={projectUrl + '/tree/redesign/api#run-the-workflow-locally'}>Local API setup <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </details>
+        <details>
+          <summary>What should I do with an uncertain result?</summary>
+          <p>Try another clear photo of one leaf. If you selected a crop, check that it matches the photo. A possible match is a starting point for comparison. Ask a qualified local plant adviser if symptoms persist or spread.</p>
+          <Link className="text-link" to="/disease-library">Browse the disease library <ArrowRight size={16} aria-hidden="true" /></Link>
+        </details>
+        <details>
+          <summary>Where can I read the study?</summary>
+          <p>The Research page links to the 2025 IEEE INDISCON publication and explains the local model’s evaluation limits.</p>
+          <Link className="text-link" to="/research">Open Research <ArrowRight size={16} aria-hidden="true" /></Link>
+        </details>
+        <details>
+          <summary>What happens to the photo I choose?</summary>
+          <p>The preview stays in the browser. When you choose Analyze leaf, the local API processes the image for that request.</p>
+          <Link className="text-link" to="/privacy">Read about photo privacy <ArrowRight size={16} aria-hidden="true" /></Link>
         </details>
       </div>
     </ContentPage>
@@ -127,25 +170,41 @@ export function Faq() {
 
 export function Support() {
   return (
-    <ContentPage title="Support" intro="Report a problem with Leaf Lab or find help with photo previews.">
-      <StatusCard>
-        <span className="feature-icon"><Bug size={22} aria-hidden="true" /></span>
-        <h2>Report a problem</h2>
-        <p>GitHub issues are public. Describe the issue using steps and device information.</p>
-        <a className="button primary" href={projectUrl + '/issues'}>Open GitHub issues <ArrowUpRight size={17} aria-hidden="true" /></a>
-      </StatusCard>
+    <ContentPage title="Support" intro="Get help using Leaf Lab or report an issue.">
+      <div className="project-panels">
+        <section className="info-panel">
+          <span className="feature-icon"><Bug size={22} aria-hidden="true" /></span>
+          <h2>Report an issue</h2>
+          <p>GitHub issues are public. Include the page, the steps to reproduce the problem, what you expected, and your browser and device. Leave out personal details, private photos, and credentials.</p>
+          <a className="button primary" href={projectUrl + '/issues'}>Open GitHub issues <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </section>
+        <section className="info-panel">
+          <h2>Help with a photo or result</h2>
+          <p>Check the supported photo formats, local setup, and steps to try when the model is uncertain.</p>
+          <Link className="text-link" to="/faq">Read the FAQ <ArrowRight size={16} aria-hidden="true" /></Link>
+        </section>
+      </div>
     </ContentPage>
   )
 }
 
 export function Privacy() {
   return (
-    <ContentPage title="Privacy" intro="The photo preview runs locally in your browser.">
-      <StatusCard>
-        <span className="feature-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
-        <h2>Photo and theme preferences</h2>
-        <p>The current view holds the photo preview. Local analysis processes the image for one request and releases it afterward. Your theme preference is saved on this device.</p>
-      </StatusCard>
+    <ContentPage title="Privacy" intro="How the redesign handles photos, settings, and support.">
+      <div className="project-panels">
+        <section className="info-panel">
+          <span className="feature-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
+          <h2>Your leaf photo</h2>
+          <p>Choosing a photo opens a preview in your browser. Remove photo clears the selected image from the app. The illustrated sample runs entirely in the browser.</p>
+          <p>Analyze leaf sends the photo and any crop you selected to the opted-in local API. It uses a generic upload filename and releases temporary upload data after the request. Photo storage is disabled.</p>
+        </section>
+        <section className="info-panel">
+          <h2>Settings and support</h2>
+          <p>The browser remembers your color theme on this device. Leaf Lab has no sign-in or in-app support form.</p>
+          <p>The support link opens GitHub. Any issue you post there is public.</p>
+          <Link className="text-link" to="/support">Open Support <ArrowRight size={16} aria-hidden="true" /></Link>
+        </section>
+      </div>
     </ContentPage>
   )
 }
