@@ -137,5 +137,4 @@ cython_debug/
 # Specific notebooks to ignore
 
 # remove background video
-static/assets/plan2.mp4
-static/assets/video.mp4
+static/assets/
