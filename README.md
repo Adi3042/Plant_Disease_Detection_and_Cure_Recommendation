@@ -105,3 +105,24 @@ All user queries are saved in:
 * Collection: `contacts`
 
 Update `app.py` with your Mongo URI or environment credentials in `.env`.
+
+---
+
+## 🧑‍💻 Contributors
+
+* 👨‍🔬 **Aditya Yadav** — [GitHub](https://github.com/Adi3042), [LinkedIn](https://www.linkedin.com/in/datascientist-aditya/)
+* 👨‍🔬 **Adnan Riyaz** — [GitHub](https://github.com/adnandata7), [LinkedIn](https://www.linkedin.com/in/datascientist-adnan)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+## ⭐ Support & Feedback
+
+If you like this project, leave a ⭐ on GitHub!
+For feedback or issues, create a [GitHub issue](https://github.com/YourUsername/Plant-Leaf-Disease-Detection/issues).
+
