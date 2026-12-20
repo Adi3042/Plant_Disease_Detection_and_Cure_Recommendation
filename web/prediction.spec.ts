@@ -39,7 +39,7 @@ test('sends a single local upload with crop and a neutral filename', async ({ pa
     expect(upload).toContain('filename="leaf.png"')
     expect(upload).not.toContain('private-original.png')
     await responseGate
-    await req.fulfill({ json: { ...matching, status: 'likely' } })
+    await req.fulfill({ json: { ...matching, status: 'likely', guide_id: 'tomato-early-blight' } })
   })
   await page.goto('/detect')
   await selectPhoto(page)
@@ -50,7 +50,11 @@ test('sends a single local upload with crop and a neutral filename', async ({ pa
   release()
   await expect(page.getByRole('heading', { name: 'Tomato Early Blight' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Your selected leaf photo' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Browse the library' })).toHaveAttribute('href', '/disease-library')
+  const guide = page.getByRole('link', { name: 'Open guide preview' })
+  await expect(guide).toHaveAttribute('href', '/disease-library/tomato-early-blight')
+  await guide.click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Tomato early blight' })).toBeVisible()
+  await expect(page.getByText(/Agronomic approval is pending/)).toBeVisible()
   expect(requests).toBe(1)
 })
 
@@ -117,4 +121,13 @@ test.describe('touch input', () => {
     await expect(page.getByRole('button', { name: 'Choose photo' })).toBeVisible()
     await expect(page.locator('input[capture]')).toHaveAttribute('capture', 'environment')
   })
+})
+
+test('falls back to the library when a guide belongs to a different class', async ({ page }) => {
+  await page.route(route, (req) => req.fulfill({ json: { ...matching, status: 'likely', guide_id: 'apple-scab' } }))
+  await page.goto('/detect')
+  await selectPhoto(page)
+  await page.getByRole('button', { name: 'Analyze leaf' }).click()
+  await expect(page.getByRole('link', { name: 'Browse the library' })).toHaveAttribute('href', '/disease-library')
+  await expect(page.getByRole('link', { name: 'Open guide preview' })).toHaveCount(0)
 })

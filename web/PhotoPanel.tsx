@@ -5,6 +5,7 @@ import {
   LockKeyhole, Maximize2, ScanLine, Upload, X,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { verifiedResultGuide } from './catalog'
 import exampleImage from './leaf-example.webp'
 import { cropOptions, requestPrediction, samplePrediction } from './prediction'
 import type { Prediction } from './prediction'
@@ -25,6 +26,10 @@ type Analysis =
 
 function PredictionCard({ result, sample }: { result: Prediction; sample: boolean }) {
   const status = result.status
+  const guide = !sample && status === 'likely'
+    ? verifiedResultGuide(result.guide_id, result.leaf_class.id)
+    : undefined
+  const previewGuide = guide?.publication === 'preview'
   const Icon = status === 'healthy' ? CircleCheck : status === 'likely' ? Leaf : AlertCircle
   const title = status === 'uncertain'
     ? 'We couldn’t identify this leaf confidently'
@@ -46,16 +51,14 @@ function PredictionCard({ result, sample }: { result: Prediction; sample: boolea
             ? 'This example shows the result layout. Choose your own photo to try local analysis.'
             : status === 'healthy'
               ? 'This photo matches a healthy leaf class. Keep monitoring the plant for changes.'
-              : result.guide_id
-                ? 'Compare your leaf with the reviewed guide.'
+              : guide
+                ? previewGuide ? 'Compare your leaf with the guide preview.' : 'Compare your leaf with the reviewed guide.'
                 : 'A reviewed guide for this result is pending.'}</p>
         </>
       )}
       <div className="result-links">
-        <Link className="text-link" to={status !== 'uncertain' && result.guide_id
-          ? '/disease-library/' + encodeURIComponent(result.guide_id)
-          : '/disease-library'}>
-          {status !== 'uncertain' && result.guide_id ? 'Read the guide' : 'Browse the library'}
+        <Link className="text-link" to={guide ? '/disease-library/' + guide.slug : '/disease-library'}>
+          {guide ? (previewGuide ? 'Open guide preview' : 'Read the guide') : 'Browse the library'}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>

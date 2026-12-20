@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, Monitor, Moon, Sprout, Sun, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { About, CropPage, Detect, DiseaseLibrary, Faq, Home, NotFound, Privacy, Research, Support } from './Pages'
+import { About, Detect, Faq, Home, NotFound, Privacy, Research, Support } from './Pages'
+import { DiseaseLibrary, LibraryEntry } from './DiseaseLibrary'
+import { libraryTitle } from './catalog'
 
 const primaryLinks = [
   { to: '/detect', label: 'Detect' },
@@ -137,9 +139,9 @@ export function App() {
   useEffect(() => {
     const links = [...primaryLinks, ...secondaryLinks]
     const path = pathname.replace(/\/+$/, '') || '/'
-    const route = path.startsWith('/disease-library/') ? '/disease-library' : path
-    const page = links.find(({ to }) => route === to)
-    document.title = route === '/' ? 'Leaf Lab · Plant leaf photo preview' : (page?.label ?? 'Page not found') + ' · Leaf Lab'
+    const librarySlug = path.match(/^\/disease-library\/([^/]+)$/)?.[1]
+    const label = librarySlug ? libraryTitle(librarySlug) : links.find(({ to }) => path === to)?.label
+    document.title = path === '/' ? 'Leaf Lab · Plant leaf photo preview' : (label ?? 'Page not found') + ' · Leaf Lab'
     if (previousPath.current !== pathname) {
       window.scrollTo(0, 0)
       main.current?.focus({ preventScroll: true })
@@ -156,7 +158,7 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/detect" element={<Detect />} />
           <Route path="/disease-library" element={<DiseaseLibrary />} />
-          <Route path="/disease-library/:cropId" element={<CropPage />} />
+          <Route path="/disease-library/:slug" element={<LibraryEntry />} />
           <Route path="/research" element={<Research />} />
           <Route path="/about" element={<About />} />
           <Route path="/faq" element={<Faq />} />

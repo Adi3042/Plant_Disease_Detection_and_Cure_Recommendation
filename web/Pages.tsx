@@ -1,9 +1,9 @@
 import {
-  Apple, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, Bug, Camera, CircleHelp,
-  FileText, Flower2, Grape, Layers3, Microscope, ShieldCheck, Sprout, Wheat,
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpenText, Bug, Camera, CircleHelp,
+  FileText, Microscope, ShieldCheck, Sprout,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { PhotoExample, PhotoPicker } from './PhotoPanel'
 
 const projectUrl = 'https://github.com/Adi3042/Plant_Disease_Detection_and_Cure_Recommendation'
@@ -11,18 +11,9 @@ const paperTitle = 'Plant Disease Detection Using CNN and Keras Tuner: A Deep Le
 const paperUrl = 'https://doi.org/10.1109/INDISCON66021.2025.11252071'
 
 const homeLinks = [
-  { to: '/disease-library', title: 'Disease Library', description: 'Browse crop categories.', Icon: BookOpenText },
+  { to: '/disease-library', title: 'Disease Library', description: 'Search crops and leaf conditions.', Icon: BookOpenText },
   { to: '/faq', title: 'Photo tips', description: 'Frame a clear, useful leaf photo.', Icon: Camera },
   { to: '/research', title: 'Research', description: 'Read the published CNN study.', Icon: Microscope },
-]
-
-const crops = [
-  { id: 'apple', name: 'Apple', Icon: Apple },
-  { id: 'corn', name: 'Corn', Icon: Wheat },
-  { id: 'grape', name: 'Grape', Icon: Grape },
-  { id: 'potato', name: 'Potato', Icon: Sprout },
-  { id: 'strawberry', name: 'Strawberry', Icon: Flower2 },
-  { id: 'tomato', name: 'Tomato', Icon: Layers3 },
 ]
 
 function Card({ to, title, description, children }: {
@@ -83,32 +74,6 @@ export function Detect() {
   return (
     <ContentPage title="Detect" intro="Choose a clear photo of one leaf or try the illustrated sample.">
       <PhotoPicker full />
-    </ContentPage>
-  )
-}
-
-export function DiseaseLibrary() {
-  return (
-    <ContentPage title="Disease Library" intro="Explore crop categories while reviewed guides are in preparation.">
-      <div className="card-grid">
-        {crops.map(({ id, name, Icon }) => (
-          <Card key={id} to={'/disease-library/' + id} title={name} description="Crop overview">
-            <Icon size={22} aria-hidden="true" />
-          </Card>
-        ))}
-      </div>
-    </ContentPage>
-  )
-}
-
-export function CropPage() {
-  const { cropId } = useParams()
-  const crop = crops.find(({ id }) => id === cropId)
-  if (!crop) return <NotFound />
-
-  return (
-    <ContentPage title={crop.name} intro="We’re preparing a reviewed guide for this crop.">
-      <Link className="button secondary" to="/disease-library"><ArrowLeft size={17} aria-hidden="true" /> Back to the library</Link>
     </ContentPage>
   )
 }

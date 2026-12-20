@@ -1,0 +1,825 @@
+{
+  "schema_version": 1,
+  "version": "0.4.0",
+  "crops": [
+    {
+      "id": "apple",
+      "label": "Apple",
+      "aliases": []
+    },
+    {
+      "id": "blueberry",
+      "label": "Blueberry",
+      "aliases": []
+    },
+    {
+      "id": "cherry",
+      "label": "Cherry",
+      "aliases": []
+    },
+    {
+      "id": "corn",
+      "label": "Corn (maize)",
+      "aliases": [
+        "maize"
+      ]
+    },
+    {
+      "id": "grape",
+      "label": "Grape",
+      "aliases": []
+    },
+    {
+      "id": "orange",
+      "label": "Orange",
+      "aliases": []
+    },
+    {
+      "id": "peach",
+      "label": "Peach",
+      "aliases": []
+    },
+    {
+      "id": "pepper",
+      "label": "Bell pepper",
+      "aliases": []
+    },
+    {
+      "id": "potato",
+      "label": "Potato",
+      "aliases": []
+    },
+    {
+      "id": "raspberry",
+      "label": "Raspberry",
+      "aliases": []
+    },
+    {
+      "id": "rice",
+      "label": "Rice",
+      "aliases": []
+    },
+    {
+      "id": "soybean",
+      "label": "Soybean",
+      "aliases": []
+    },
+    {
+      "id": "squash",
+      "label": "Squash",
+      "aliases": []
+    },
+    {
+      "id": "strawberry",
+      "label": "Strawberry",
+      "aliases": []
+    },
+    {
+      "id": "sugarcane",
+      "label": "Sugarcane",
+      "aliases": []
+    },
+    {
+      "id": "tomato",
+      "label": "Tomato",
+      "aliases": []
+    }
+  ],
+  "classes": [
+    {
+      "id": "class-00",
+      "index": 0,
+      "original_label": "Apple Black Rot",
+      "slug": "apple-black-rot",
+      "label": "Apple black rot",
+      "crop_id": "apple",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-01",
+      "index": 1,
+      "original_label": "Apple Scab",
+      "slug": "apple-scab",
+      "label": "Apple scab",
+      "crop_id": "apple",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-02",
+      "index": 2,
+      "original_label": "Blueberry Healthy",
+      "slug": "healthy-blueberry",
+      "label": "Healthy blueberry",
+      "crop_id": "blueberry",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-03",
+      "index": 3,
+      "original_label": "Cedar Apple",
+      "slug": "cedar-apple",
+      "label": "Cedar apple",
+      "crop_id": "apple",
+      "kind": "under_review",
+      "aliases": []
+    },
+    {
+      "id": "class-04",
+      "index": 4,
+      "original_label": "Cherry Healthy",
+      "slug": "healthy-cherry",
+      "label": "Healthy cherry",
+      "crop_id": "cherry",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-05",
+      "index": 5,
+      "original_label": "Cherry Powdery Mildew",
+      "slug": "cherry-powdery-mildew",
+      "label": "Cherry powdery mildew",
+      "crop_id": "cherry",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-06",
+      "index": 6,
+      "original_label": "Corn (maize) Cercospora leaf spot",
+      "slug": "corn-gray-leaf-spot",
+      "label": "Corn gray leaf spot",
+      "crop_id": "corn",
+      "kind": "disease",
+      "aliases": [
+        "Cercospora leaf spot",
+        "grey leaf spot"
+      ]
+    },
+    {
+      "id": "class-07",
+      "index": 7,
+      "original_label": "Corn (maize) Healthy",
+      "slug": "healthy-corn",
+      "label": "Healthy corn",
+      "crop_id": "corn",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-08",
+      "index": 8,
+      "original_label": "Corn (maize) Northern Leaf Blight",
+      "slug": "corn-northern-leaf-blight",
+      "label": "Corn northern leaf blight",
+      "crop_id": "corn",
+      "kind": "disease",
+      "aliases": [
+        "Northern corn leaf blight",
+        "NCLB"
+      ]
+    },
+    {
+      "id": "class-09",
+      "index": 9,
+      "original_label": "Corn (maize) Rust",
+      "slug": "corn-rust",
+      "label": "Corn rust",
+      "crop_id": "corn",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-10",
+      "index": 10,
+      "original_label": "Grape Black Measles",
+      "slug": "grape-black-measles",
+      "label": "Grape black measles",
+      "crop_id": "grape",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-11",
+      "index": 11,
+      "original_label": "Grape Black Rot",
+      "slug": "grape-black-rot",
+      "label": "Grape black rot",
+      "crop_id": "grape",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-12",
+      "index": 12,
+      "original_label": "Grape Healthy",
+      "slug": "healthy-grape",
+      "label": "Healthy grape",
+      "crop_id": "grape",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-13",
+      "index": 13,
+      "original_label": "Grape Leaf Blight",
+      "slug": "grape-leaf-blight",
+      "label": "Grape leaf blight",
+      "crop_id": "grape",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-14",
+      "index": 14,
+      "original_label": "Healthy Apple",
+      "slug": "healthy-apple",
+      "label": "Healthy apple",
+      "crop_id": "apple",
+      "kind": "healthy",
+      "aliases": [
+        "Apple healthy"
+      ]
+    },
+    {
+      "id": "class-15",
+      "index": 15,
+      "original_label": "Orange Black Spot",
+      "slug": "orange-black-spot",
+      "label": "Orange black spot",
+      "crop_id": "orange",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-16",
+      "index": 16,
+      "original_label": "Orange Canker",
+      "slug": "orange-canker",
+      "label": "Orange canker",
+      "crop_id": "orange",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-17",
+      "index": 17,
+      "original_label": "Orange Fresh",
+      "slug": "orange-fresh",
+      "label": "Orange fresh",
+      "crop_id": "orange",
+      "kind": "under_review",
+      "aliases": []
+    },
+    {
+      "id": "class-18",
+      "index": 18,
+      "original_label": "Orange Grenning",
+      "slug": "orange-grenning",
+      "label": "Orange Grenning",
+      "crop_id": "orange",
+      "kind": "under_review",
+      "aliases": []
+    },
+    {
+      "id": "class-19",
+      "index": 19,
+      "original_label": "Orange Haunglongbing",
+      "slug": "orange-huanglongbing",
+      "label": "Orange huanglongbing",
+      "crop_id": "orange",
+      "kind": "disease",
+      "aliases": [
+        "Huanglongbing",
+        "citrus greening"
+      ]
+    },
+    {
+      "id": "class-20",
+      "index": 20,
+      "original_label": "Peach Bacterial Spot",
+      "slug": "peach-bacterial-spot",
+      "label": "Peach bacterial spot",
+      "crop_id": "peach",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-21",
+      "index": 21,
+      "original_label": "Peach Healthy",
+      "slug": "healthy-peach",
+      "label": "Healthy peach",
+      "crop_id": "peach",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-22",
+      "index": 22,
+      "original_label": "Pepper Bell Bacterial Spot",
+      "slug": "bell-pepper-bacterial-spot",
+      "label": "Bell pepper bacterial spot",
+      "crop_id": "pepper",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-23",
+      "index": 23,
+      "original_label": "Pepper Bell Healthy",
+      "slug": "healthy-bell-pepper",
+      "label": "Healthy bell pepper",
+      "crop_id": "pepper",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-24",
+      "index": 24,
+      "original_label": "Potato Early Blight",
+      "slug": "potato-early-blight",
+      "label": "Potato early blight",
+      "crop_id": "potato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-25",
+      "index": 25,
+      "original_label": "Potato Healthy",
+      "slug": "healthy-potato",
+      "label": "Healthy potato",
+      "crop_id": "potato",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-26",
+      "index": 26,
+      "original_label": "Potato Late Blight",
+      "slug": "potato-late-blight",
+      "label": "Potato late blight",
+      "crop_id": "potato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-27",
+      "index": 27,
+      "original_label": "Raspberry Healthy",
+      "slug": "healthy-raspberry",
+      "label": "Healthy raspberry",
+      "crop_id": "raspberry",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-28",
+      "index": 28,
+      "original_label": "Rice Bacterial Blight",
+      "slug": "rice-bacterial-blight",
+      "label": "Rice bacterial blight",
+      "crop_id": "rice",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-29",
+      "index": 29,
+      "original_label": "Rice Blast",
+      "slug": "rice-blast",
+      "label": "Rice blast",
+      "crop_id": "rice",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-30",
+      "index": 30,
+      "original_label": "Rice Brownspot",
+      "slug": "rice-brown-spot",
+      "label": "Rice brown spot",
+      "crop_id": "rice",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-31",
+      "index": 31,
+      "original_label": "Rice Tungro",
+      "slug": "rice-tungro",
+      "label": "Rice tungro",
+      "crop_id": "rice",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-32",
+      "index": 32,
+      "original_label": "Soybean Healthy",
+      "slug": "healthy-soybean",
+      "label": "Healthy soybean",
+      "crop_id": "soybean",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-33",
+      "index": 33,
+      "original_label": "Squash Powdery Mildew",
+      "slug": "squash-powdery-mildew",
+      "label": "Squash powdery mildew",
+      "crop_id": "squash",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-34",
+      "index": 34,
+      "original_label": "Strawberry Healthy",
+      "slug": "healthy-strawberry",
+      "label": "Healthy strawberry",
+      "crop_id": "strawberry",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-35",
+      "index": 35,
+      "original_label": "Strawberry Leaf Scorch",
+      "slug": "strawberry-leaf-scorch",
+      "label": "Strawberry leaf scorch",
+      "crop_id": "strawberry",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-36",
+      "index": 36,
+      "original_label": "Sugarcane Healthy",
+      "slug": "healthy-sugarcane",
+      "label": "Healthy sugarcane",
+      "crop_id": "sugarcane",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-37",
+      "index": 37,
+      "original_label": "Sugarcane Mosaic",
+      "slug": "sugarcane-mosaic",
+      "label": "Sugarcane mosaic",
+      "crop_id": "sugarcane",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-38",
+      "index": 38,
+      "original_label": "Sugarcane RedRot",
+      "slug": "sugarcane-red-rot",
+      "label": "Sugarcane red rot",
+      "crop_id": "sugarcane",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-39",
+      "index": 39,
+      "original_label": "Sugarcane Rust",
+      "slug": "sugarcane-rust",
+      "label": "Sugarcane rust",
+      "crop_id": "sugarcane",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-40",
+      "index": 40,
+      "original_label": "Sugarcane Yellow",
+      "slug": "sugarcane-yellow",
+      "label": "Sugarcane yellow",
+      "crop_id": "sugarcane",
+      "kind": "under_review",
+      "aliases": []
+    },
+    {
+      "id": "class-41",
+      "index": 41,
+      "original_label": "Tomato Bacterial Spot",
+      "slug": "tomato-bacterial-spot",
+      "label": "Tomato bacterial spot",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-42",
+      "index": 42,
+      "original_label": "Tomato Early Blight",
+      "slug": "tomato-early-blight",
+      "label": "Tomato early blight",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": [
+        "Early blight",
+        "Alternaria solani"
+      ]
+    },
+    {
+      "id": "class-43",
+      "index": 43,
+      "original_label": "Tomato Healthy",
+      "slug": "healthy-tomato",
+      "label": "Healthy tomato",
+      "crop_id": "tomato",
+      "kind": "healthy",
+      "aliases": []
+    },
+    {
+      "id": "class-44",
+      "index": 44,
+      "original_label": "Tomato Late Blight",
+      "slug": "tomato-late-blight",
+      "label": "Tomato late blight",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": [
+        "Late blight",
+        "Phytophthora infestans"
+      ]
+    },
+    {
+      "id": "class-45",
+      "index": 45,
+      "original_label": "Tomato Leaf Mold",
+      "slug": "tomato-leaf-mold",
+      "label": "Tomato leaf mold",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-46",
+      "index": 46,
+      "original_label": "Tomato Mosaic Virus",
+      "slug": "tomato-mosaic-virus",
+      "label": "Tomato mosaic virus",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-47",
+      "index": 47,
+      "original_label": "Tomato Septoria Leaf Spot",
+      "slug": "tomato-septoria-leaf-spot",
+      "label": "Tomato septoria leaf spot",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-48",
+      "index": 48,
+      "original_label": "Tomato Spider Mites",
+      "slug": "tomato-spider-mites",
+      "label": "Tomato spider mites",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-49",
+      "index": 49,
+      "original_label": "Tomato Target Spot",
+      "slug": "tomato-target-spot",
+      "label": "Tomato target spot",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": []
+    },
+    {
+      "id": "class-50",
+      "index": 50,
+      "original_label": "Tomato Yellow Leaf Curl Virus",
+      "slug": "tomato-yellow-leaf-curl-virus",
+      "label": "Tomato yellow leaf curl virus",
+      "crop_id": "tomato",
+      "kind": "disease",
+      "aliases": [
+        "TYLCV"
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "slug": "apple-scab",
+      "class_ids": [
+        "class-01"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension sources. Confirm local suitability with a plant adviser."
+      },
+      "summary": "Scab can leave olive-colored spots on apple and crabapple leaves.",
+      "symptoms": [
+        "Look for dark olive spots with a fuzzy edge, often near veins.",
+        "Older marks can become brown or black and merge. Heavily spotted leaves can yellow and fall early."
+      ],
+      "prevention": [
+        "Choose a scab-resistant variety when planting a new tree.",
+        "Prune to open the canopy so leaves can dry after rain."
+      ],
+      "next_steps": [
+        "Check both sides of several leaves and look for rough, dark spots on the fruit.",
+        "Gather fallen leaves at the end of the growing season."
+      ],
+      "seek_help": "Ask a plant adviser if heavy leaf loss keeps recurring or the fruit symptoms are unclear.",
+      "sources": [
+        {
+          "title": "Apple scab of apples and crabapples",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab"
+        }
+      ],
+      "photos": [
+        {
+          "asset": "guide-apple-scab.webp",
+          "alt": "Dark, rough apple scab patches on the surface of an apple fruit.",
+          "credit": "Bill Kasman",
+          "title": "Diseased apple",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Diseased_apple.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "changes": "Resized, metadata removed, and converted to WebP."
+        }
+      ]
+    },
+    {
+      "slug": "corn-northern-leaf-blight",
+      "class_ids": [
+        "class-08"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension sources. Confirm local suitability with a plant adviser."
+      },
+      "summary": "Look for long tan lesions on corn leaves, starting lower on the plant.",
+      "symptoms": [
+        "Spots can be long and tapered at the ends. Younger lesions may have a gray-green margin.",
+        "Check whether similar spots are appearing farther up the plant."
+      ],
+      "prevention": [
+        "Ask your seed supplier about hybrids with resistance to northern corn leaf blight.",
+        "Discuss rotation with a local adviser if the disease recurs."
+      ],
+      "next_steps": [
+        "Check lower and upper leaves on several plants.",
+        "Photograph the full leaf and a close-up of a typical spot so an adviser can compare it with lookalikes."
+      ],
+      "seek_help": "Seek a local diagnosis if spots are moving into the upper leaves or appearing before silking.",
+      "sources": [
+        {
+          "title": "Northern corn leaf blight",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight"
+        },
+        {
+          "title": "Northern Corn Leaf Blight",
+          "publisher": "Purdue Extension",
+          "url": "https://www.extension.purdue.edu/extmedia/BP/BP-84-W.pdf"
+        }
+      ],
+      "photos": [
+        {
+          "asset": "guide-corn-blight.webp",
+          "alt": "Long tan lesions on a corn leaf next to a scale bar.",
+          "credit": "Wanich Khampanich, Department of Agriculture, Thailand",
+          "title": "Exserohilum turcicum on Zea mays",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Exserohilum_turcicum_on_Zea_mays.jpg",
+          "license": "CC BY 3.0 AU",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/au/",
+          "changes": "Resized, metadata removed, and converted to WebP."
+        }
+      ]
+    },
+    {
+      "slug": "tomato-early-blight",
+      "class_ids": [
+        "class-42"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension sources. Confirm local suitability with a plant adviser."
+      },
+      "summary": "Dark spots with target-like rings often appear on older tomato leaves first.",
+      "symptoms": [
+        "Look for brown spots starting on older leaves near the soil.",
+        "Larger spots can develop rings inside them, with yellowing around the edges."
+      ],
+      "prevention": [
+        "Water the soil at the base instead of wetting the foliage.",
+        "Use mulch to limit soil splash and space or stake plants to improve airflow."
+      ],
+      "next_steps": [
+        "Check lower leaves first and compare marks on more than one leaf.",
+        "Remove spotted leaves sparingly and clean tools before working on other plants."
+      ],
+      "seek_help": "Ask for a diagnosis if spots spread rapidly, appear on stems or fruit, or resemble another leaf spot.",
+      "sources": [
+        {
+          "title": "Early blight in tomato and potato",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+        },
+        {
+          "title": "Early Blight of Tomato",
+          "publisher": "University of Connecticut Extension",
+          "url": "https://ipm.cahnr.uconn.edu/tomato-early-blight/"
+        }
+      ],
+      "photos": [
+        {
+          "asset": "guide-tomato-early.webp",
+          "alt": "Brown spots with concentric rings on a tomato leaf.",
+          "credit": "Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org",
+          "title": "Alternaria solani leaf lesions",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg",
+          "license": "CC BY 3.0 US",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+          "changes": "Resized, metadata removed, and converted to WebP."
+        },
+        {
+          "asset": "guide-tomato-early-field.webp",
+          "alt": "Tomato foliage with dark early blight spots in a garden.",
+          "credit": "Dwight Sipler",
+          "title": "Early blight on tomato leaves",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Early_blight_on_tomato_leaves_(7871930010).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Resized, metadata removed, and converted to WebP."
+        }
+      ]
+    },
+    {
+      "slug": "tomato-late-blight",
+      "class_ids": [
+        "class-44"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension sources. Confirm local suitability with a plant adviser."
+      },
+      "summary": "Late blight can produce large, dark patches that spread quickly in damp weather.",
+      "symptoms": [
+        "Look for irregular brown blotches with a gray-green edge.",
+        "In humid conditions, pale growth can appear on affected tissue. Check stems and any affected fruit too."
+      ],
+      "prevention": [
+        "Water at soil level and leave space for airflow between plants.",
+        "Inspect transplants before planting and consider resistant varieties where available."
+      ],
+      "next_steps": [
+        "Check nearby tomato and potato plants for similar symptoms.",
+        "Keep foliage dry and photograph the whole plant as well as the affected areas."
+      ],
+      "seek_help": "Contact a plant adviser promptly if late blight is suspected or large patches are spreading quickly.",
+      "sources": [
+        {
+          "title": "Late blight of tomato and potato",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+        }
+      ],
+      "photos": [
+        {
+          "asset": "guide-tomato-late.webp",
+          "alt": "Tomato leaf with dark late blight patches and pale growth at their edges.",
+          "credit": "Scot Nelson",
+          "title": "Tomato late blight leaf lesions",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_leaf_sporulating_lesions_1_(5816170621).jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "changes": "Resized, metadata removed, and converted to WebP."
+        }
+      ]
+    }
+  ]
+}

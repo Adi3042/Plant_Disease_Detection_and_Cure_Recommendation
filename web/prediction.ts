@@ -1,11 +1,6 @@
-const optionalCrops = [
-  ['apple', 'Apple'], ['blueberry', 'Blueberry'], ['cherry', 'Cherry'], ['corn', 'Corn (maize)'],
-  ['grape', 'Grape'], ['orange', 'Orange'], ['peach', 'Peach'], ['pepper', 'Bell pepper'],
-  ['potato', 'Potato'], ['raspberry', 'Raspberry'], ['rice', 'Rice'], ['soybean', 'Soybean'],
-  ['squash', 'Squash'], ['strawberry', 'Strawberry'], ['sugarcane', 'Sugarcane'], ['tomato', 'Tomato'],
-] as const
+import { catalog } from './catalog'
 
-export const cropOptions = optionalCrops
+export const cropOptions = catalog.crops.map(({ id, label }) => [id, label] as const)
 
 type Finding = { id: string; label: string }
 type UncertainReason = 'weak_match' | 'crop_mismatch'

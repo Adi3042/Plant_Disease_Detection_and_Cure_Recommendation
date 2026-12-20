@@ -122,13 +122,13 @@ test('preview stays local and supports invalid, dropped, replaced, and removed p
 for (const [width, columns] of [[320, 1], [768, 2], [1440, 3]] as const) {
   test('reflow and library columns at ' + width + ' CSS pixels', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/', '/detect', '/disease-library', '/research']) {
+    for (const path of ['/', '/detect', '/disease-library', '/disease-library/tomato-early-blight', '/research']) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
     await page.goto('/disease-library')
-    const tracks = await page.locator('.card-grid').evaluate((grid) => getComputedStyle(grid).gridTemplateColumns)
+    const tracks = await page.locator('.condition-grid').first().evaluate((grid) => getComputedStyle(grid).gridTemplateColumns)
     expect(tracks.split(' ')).toHaveLength(columns)
   })
 }
@@ -136,20 +136,23 @@ for (const [width, columns] of [[320, 1], [768, 2], [1440, 3]] as const) {
 test('reduced motion suppresses lift and keeps a visible focus treatment', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/disease-library')
-  const card = page.getByRole('link', { name: /Apple Crop overview/ })
+  const apple = page.getByRole('region', { name: 'Apple', exact: true })
+  const cards = apple.getByRole('listitem').getByRole('link')
+  const card = cards.first()
   await card.hover()
   await expect(card).toHaveCSS('transform', 'none')
   await expect(card).toHaveCSS('transition-duration', '0s')
   await card.focus()
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('link', { name: /Corn Crop overview/ })).toHaveCSS('outline-width', '2px')
+  await expect(cards.nth(1)).toBeFocused()
+  await expect(cards.nth(1)).toHaveCSS('outline-width', '2px')
 })
 
 for (const theme of ['light', 'dark'] as const) {
   test('axe accessibility checks in ' + theme + ' mode', async ({ page }) => {
     test.slow()
     await page.addInitScript((mode) => localStorage.setItem('leaf-lab-theme', mode), theme)
-    for (const path of ['/', '/detect', '/disease-library', '/research', '/about', '/faq', '/support', '/privacy']) {
+    for (const path of ['/', '/detect', '/disease-library', '/disease-library/tomato-early-blight', '/research', '/about', '/faq', '/support', '/privacy']) {
       await page.goto(path)
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

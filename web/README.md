@@ -1,4 +1,4 @@
-# Leaf Lab · v0.3
+# Leaf Lab · v0.4
 
 React, TypeScript, Vite, and Tailwind provide the responsive shell and photo workflow.
 Home and Detect offer a local preview, file and camera controls, and a clearly labeled illustrated sample.
@@ -18,6 +18,21 @@ Open [http://localhost:5173](http://localhost:5173). See the API instructions to
 with the pinned classifier. Use `npm run build` for the production build and `npm run preview`
 to inspect it locally. Both servers proxy `/api` to the local service on port 8000.
 
+## Disease library and care guide review
+
+Open [the disease library](http://localhost:5173/disease-library) in the development server.
+The 51 entries and their stable IDs are pinned to the shipped model. Search accepts crop names,
+condition names, and aliases recorded in the [shared catalog](catalog-v0.4.json).
+
+The development server shows four labeled care guide previews with licensed Wikimedia Commons
+photos. Each record includes the source region and check date, plus image provenance, credit,
+and license. A standard build excludes draft care text and its photos. For a private built preview,
+set `VITE_LEAF_LAB_GUIDE_PREVIEW=1` before building. Use that setting only for review builds.
+
+An agronomic reviewer records their name and approval date before the maintainer marks a guide
+`published`. Review the wording, regional relevance, class mapping, and photo attribution with the
+reviewer. The legacy image reuse manifest remains the record for pending legacy asset approvals.
+
 ## Verification
 
 ```bash
@@ -36,4 +51,4 @@ tests passed. A built-browser smoke test also exercised the real FastAPI and Lit
 healthy match and crop mismatch. The illustrated sample rendered at 390 px in Dark mode.
 
 Manual screen-reader, actual mobile camera, cross-browser, and browser-zoom tests remain in
-the release matrix. Reviewed disease guides follow in v0.4.
+the release matrix.
