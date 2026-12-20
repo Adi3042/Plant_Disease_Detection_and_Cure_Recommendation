@@ -103,7 +103,7 @@ test('preview stays local and supports invalid, dropped, replaced, and removed p
   })
   const png = Buffer.from(image, 'base64')
   await input.setInputFiles({ name: 'sample.png', mimeType: 'image/png', buffer: png })
-  await expect(page.getByRole('status')).toHaveText('Photo ready to preview.')
+  await expect(page.getByRole('status')).toHaveText('Photo ready. Choose Analyze leaf to continue.')
   await expect(page.getByRole('img', { name: 'Your selected leaf photo' })).toHaveAttribute('src', /^blob:/)
   await expect(page.getByRole('button', { name: 'Replace photo' })).toBeVisible()
   const transfer = await page.evaluateHandle((bytes) => {

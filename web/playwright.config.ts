@@ -5,7 +5,7 @@ const baseURL = 'http://127.0.0.1:4173'
 
 export default defineConfig({
   testDir: '.',
-  testMatch: 'shell.spec.ts',
+  testMatch: '*.spec.ts',
   fullyParallel: true,
   workers: 2,
   use: {

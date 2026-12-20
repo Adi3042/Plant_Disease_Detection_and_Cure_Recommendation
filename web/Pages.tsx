@@ -1,6 +1,6 @@
 import {
   Apple, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpenText, Bug, Camera, CircleHelp,
-  FileText, Flower2, Grape, Layers3, Leaf, Microscope, ShieldCheck, Sprout, Wheat,
+  FileText, Flower2, Grape, Layers3, Microscope, ShieldCheck, Sprout, Wheat,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -43,7 +43,7 @@ export function Home() {
       <div className="layout home-hero">
         <div className="hero-content">
           <h1>Analyze <em>a leaf.</em></h1>
-          <p className="hero-intro">Start with a clear photo of one leaf. Check its framing and focus in a private preview.</p>
+          <p className="hero-intro">Start with a clear photo of one leaf. Check the framing or try the sample.</p>
           <PhotoPicker />
         </div>
         <PhotoExample />
@@ -81,16 +81,8 @@ function StatusCard({ children }: { children: ReactNode }) {
 
 export function Detect() {
   return (
-    <ContentPage title="Detect" intro="Preview a leaf photo and check that the whole leaf is in focus.">
-      <div className="detect-grid">
-        <PhotoPicker />
-        <StatusCard>
-          <span className="feature-icon"><Leaf size={22} aria-hidden="true" /></span>
-          <h2>Analysis is coming</h2>
-          <p>You can preview photos now. Live predictions will open after model verification.</p>
-          <Link className="text-link" to="/faq">See photo tips <ArrowRight size={16} aria-hidden="true" /></Link>
-        </StatusCard>
-      </div>
+    <ContentPage title="Detect" intro="Choose a clear photo of one leaf or try the illustrated sample.">
+      <PhotoPicker full />
     </ContentPage>
   )
 }
@@ -161,7 +153,7 @@ export function Faq() {
         </details>
         <details>
           <summary>Can I get a prediction yet?</summary>
-          <p>This version supports a local photo preview. Live predictions will follow model verification.</p>
+          <p>Try the illustrated sample to see the result layout. If you run Leaf Lab locally, you can enable experimental analysis for model verification.</p>
         </details>
       </div>
     </ContentPage>
@@ -187,7 +179,7 @@ export function Privacy() {
       <StatusCard>
         <span className="feature-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
         <h2>Photo and theme preferences</h2>
-        <p>This shell holds the selected photo in the current view. It keeps your theme preference on this device so it can apply it before the next page load.</p>
+        <p>The current view holds the photo preview. Local analysis processes the image for one request and releases it afterward. Your theme preference is saved on this device.</p>
       </StatusCard>
     </ContentPage>
   )

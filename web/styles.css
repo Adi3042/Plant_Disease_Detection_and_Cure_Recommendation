@@ -57,6 +57,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; }
 .skip-link {
   background: var(--primary);
   border-radius: .5rem;
+  clip-path: inset(50%);
   color: var(--primary-text);
   padding: .75rem 1rem;
   position: fixed;
@@ -65,7 +66,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; }
   z-index: 20;
 }
 
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus { clip-path: none; transform: translateY(0); }
 
 .site-header {
   border-bottom: 1px solid var(--border);
