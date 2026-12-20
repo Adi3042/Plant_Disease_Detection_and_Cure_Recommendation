@@ -1,26 +1,20 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { signInFixture } from './account-test-fixture'
 
-test('all main pages and crop links work on direct entry', async ({ page }) => {
-  const pages = [
-    ['/detect', 'Detect'],
-    ['/disease-library', 'Disease Library'],
-    ['/disease-library/apple', 'Apple'],
-    ['/research', 'Research'],
-    ['/about', 'About'],
-    ['/faq', 'FAQ'],
-    ['/support', 'Support'],
-    ['/privacy', 'Privacy'],
-    ['/missing', 'Page not found'],
-  ] as const
+test('single-page sections work on direct entry and old links redirect locally', async ({ page }) => {
   const pageErrors: string[] = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
-
-  for (const [path, heading] of pages) {
-    await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible()
+  await page.goto('/detect')
+  await expect(page).toHaveURL(/\/#detect$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Analyze a leaf.')
+  for (const name of ['Disease Library', 'Research', 'About', 'FAQ', 'Contact Us', 'Privacy']) {
+    await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible()
   }
+  await page.goto('/disease-library/apple')
+  await expect(page).toHaveURL(/\?crop=apple#disease-library$/)
+  await expect(page.getByLabel('Crop', { exact: true })).toHaveValue('apple')
+  await page.goto('/support')
+  await expect(page).toHaveURL(/#contact$/)
   expect(pageErrors).toEqual([])
 })
 
@@ -41,7 +35,7 @@ test('system theme updates and an explicit theme applies before React runs', asy
   await selector.selectOption('light')
 
   // Abort the app entry so this check observes the head script and HTML alone.
-  await page.route('**/main.tsx', (route) => route.abort())
+  await page.route(/\/main\.tsx(?:\?.*)?$/, (route) => route.abort())
   await page.reload()
   await expect(root).toHaveAttribute('data-theme', 'light')
   await expect(selector).toHaveCount(0)
@@ -64,10 +58,10 @@ test('keyboard skip link, mobile navigation, Escape and active route work', asyn
   await expect(navigation).toBeHidden()
   await page.keyboard.press('Enter')
   await navigation.getByRole('link', { name: 'Disease Library' }).press('Enter')
-  await expect(page.getByRole('main')).toBeFocused()
-  await expect(page.getByRole('heading', { level: 1, name: 'Disease Library' })).toBeVisible()
+  await expect(page.locator('#disease-library')).toBeFocused()
+  await expect(page.getByRole('heading', { level: 2, name: 'Disease Library' })).toBeVisible()
   await page.getByRole('button', { name: 'Open navigation' }).click()
-  await expect(navigation.getByRole('link', { name: 'Disease Library' })).toHaveAttribute('aria-current', 'page')
+  await expect(navigation.getByRole('link', { name: 'Disease Library' })).toHaveAttribute('aria-current', 'location')
 })
 
 test('example dialog traps focus and Escape returns focus to the enlarger', async ({ page }) => {
@@ -87,13 +81,12 @@ test('example dialog traps focus and Escape returns focus to the enlarger', asyn
 })
 
 test('preview stays local and supports invalid, dropped, replaced, and removed photos', async ({ page }) => {
-  await signInFixture(page)
   await page.goto('/detect')
   const writes: string[] = []
   page.on('request', (request) => {
     if (request.method() !== 'GET') writes.push(request.url())
   })
-  const input = page.locator('input[type=file]')
+  const input = page.locator('input[type=file]:not([capture])')
   await input.setInputFiles({ name: 'note.txt', mimeType: 'text/plain', buffer: Buffer.from('test') })
   await expect(page.getByRole('alert')).toHaveText('Choose a JPEG, PNG, or WebP photo.')
 
@@ -105,7 +98,7 @@ test('preview stays local and supports invalid, dropped, replaced, and removed p
   })
   const png = Buffer.from(image, 'base64')
   await input.setInputFiles({ name: 'sample.png', mimeType: 'image/png', buffer: png })
-  await expect(page.getByRole('status')).toHaveText('Photo ready. Choose Analyze leaf to continue.')
+  await expect(page.getByRole('region', { name: 'Preview a leaf photo' }).getByRole('status')).toHaveText('Photo ready. Choose Analyze leaf to continue.')
   await expect(page.getByRole('img', { name: 'Your selected leaf photo' })).toHaveAttribute('src', /^blob:/)
   await expect(page.getByRole('button', { name: 'Replace photo' })).toBeVisible()
   const transfer = await page.evaluateHandle((bytes) => {
@@ -116,7 +109,7 @@ test('preview stays local and supports invalid, dropped, replaced, and removed p
   await page.locator('.drop-zone').dispatchEvent('drop', { dataTransfer: transfer })
   await expect(page.getByText('replacement.png', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Remove photo' }).click()
-  await expect(page.getByRole('status')).toHaveText('Photo removed.')
+  await expect(page.getByRole('region', { name: 'Preview a leaf photo' }).getByRole('status')).toHaveText('Photo removed.')
   await expect(page.getByRole('button', { name: 'Choose photo' })).toBeFocused()
   expect(writes).toEqual([])
 })
@@ -124,9 +117,9 @@ test('preview stays local and supports invalid, dropped, replaced, and removed p
 for (const [width, columns] of [[320, 1], [768, 2], [1440, 3]] as const) {
   test('reflow and library columns at ' + width + ' CSS pixels', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/', '/detect', '/disease-library', '/disease-library/tomato-early-blight', '/research']) {
+    for (const path of ['/', '/disease-library/tomato-early-blight']) {
       await page.goto(path)
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
     await page.goto('/disease-library')
@@ -154,7 +147,7 @@ for (const theme of ['light', 'dark'] as const) {
   test('axe accessibility checks in ' + theme + ' mode', async ({ page }) => {
     test.slow()
     await page.addInitScript((mode) => localStorage.setItem('leaf-lab-theme', mode), theme)
-    for (const path of ['/', '/detect', '/disease-library', '/disease-library/tomato-early-blight', '/research', '/about', '/faq', '/support', '/privacy']) {
+    for (const path of ['/', '/disease-library/tomato-early-blight']) {
       await page.goto(path)
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

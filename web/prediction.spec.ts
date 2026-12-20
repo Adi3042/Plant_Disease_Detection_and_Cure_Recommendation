@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { signInFixture } from './account-test-fixture'
-
-test.beforeEach(({ page }) => signInFixture(page))
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aJV0AAAAASUVORK5CYII=', 'base64')
 const route = '**/api/v1/predictions'
@@ -48,18 +45,31 @@ test('sends a single local upload with crop and a neutral filename', async ({ pa
   await selectPhoto(page)
   await page.getByLabel('Crop (optional)').selectOption('tomato')
   await page.getByRole('button', { name: 'Analyze leaf' }).click()
-  await expect(page.getByRole('status')).toHaveText('Analyzing your leaf…')
+  await expect(page.getByRole('region', { name: 'Preview a leaf photo' }).getByRole('status')).toHaveText('Analyzing your leaf…')
   await expect(page.locator('.photo-preview')).toHaveAttribute('data-processing', 'true')
+  await expect(page.locator('.leaf-figure')).toHaveAttribute('data-scanned', 'false')
   await expect(page.getByRole('button', { name: 'Analyzing…' })).toBeDisabled()
   release()
   await expect(page.getByRole('heading', { name: 'Tomato Early Blight' })).toBeVisible()
   await expect(page.locator('.photo-preview')).toHaveAttribute('data-processing', 'false')
   await expect(page.getByRole('img', { name: 'Your selected leaf photo' })).toBeVisible()
+  const analyzed = page.locator('.leaf-figure img')
+  const selected = page.getByRole('img', { name: 'Your selected leaf photo' })
+  await expect(analyzed).toHaveAttribute('src', (await selected.getAttribute('src')) ?? '')
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Contact Us' }).click()
+  await expect(page).toHaveURL(/#contact$/)
+  await expect(page.locator('.leaf-figure')).toHaveAttribute('data-scanned', 'true')
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Detect' }).click()
   const guide = page.getByRole('link', { name: 'Open guide preview' })
-  await expect(guide).toHaveAttribute('href', '/disease-library/tomato-early-blight')
+  await expect(guide).toHaveAttribute('href', '/?entry=tomato-early-blight#disease-library')
   await guide.click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Tomato early blight' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Tomato early blight' })).toBeVisible()
   await expect(page.getByText(/Agronomic approval is pending/)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(guide).toBeFocused()
+  await page.getByRole('button', { name: 'Remove photo' }).click()
+  await expect(page.locator('.leaf-figure')).toHaveAttribute('data-scanned', 'false')
+  await expect(analyzed).toHaveAttribute('src', /leaf-example/)
   expect(requests).toBe(1)
 })
 
@@ -115,7 +125,7 @@ test('replacement during processing ignores the previous photo result', async ({
   release()
   await expect(page.getByText('replacement.png')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Tomato Early Blight' })).toHaveCount(0)
-  await expect(page.getByRole('status')).toHaveText('Photo ready. Choose Analyze leaf to continue.')
+  await expect(page.getByRole('region', { name: 'Preview a leaf photo' }).getByRole('status')).toHaveText('Photo ready. Choose Analyze leaf to continue.')
 })
 
 test.describe('touch input', () => {
@@ -133,6 +143,6 @@ test('falls back to the library when a guide belongs to a different class', asyn
   await page.goto('/detect')
   await selectPhoto(page)
   await page.getByRole('button', { name: 'Analyze leaf' }).click()
-  await expect(page.getByRole('link', { name: 'Browse the library' })).toHaveAttribute('href', '/disease-library')
+  await expect(page.getByRole('link', { name: 'Browse the library' })).toHaveAttribute('href', '/#disease-library')
   await expect(page.getByRole('link', { name: 'Open guide preview' })).toHaveCount(0)
 })

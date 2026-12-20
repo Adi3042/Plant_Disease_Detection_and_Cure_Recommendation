@@ -1,7 +1,23 @@
 .library-shell { max-width: 76rem; }
-.library-back { margin: 0 0 1rem; }
 .library-heading { margin-bottom: 1.7rem; }
-.guide-heading h1 { font-size: clamp(3.35rem, 8vw, 6.45rem); }
+.library-dialog {
+  width: min(calc(100% - 1.5rem), 62rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--canvas);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: 0 18px 75px #07140d5c;
+}
+.library-dialog::backdrop { background: #07140dc9; }
+.library-detail { padding: clamp(1rem, 4.5vw, 3rem); }
+.library-dialog .guide-heading { max-width: none; }
+.guide-heading > h2 { font-size: clamp(2.8rem, 7vw, 5.25rem); }
+.entry-close { float: right; margin: 0 0 .4rem .55rem; }
 
 .library-filters {
   display: flex;

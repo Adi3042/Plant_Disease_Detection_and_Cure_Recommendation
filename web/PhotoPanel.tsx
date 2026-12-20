@@ -1,13 +1,12 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent } from 'react'
 import {
   AlertCircle, ArrowRight, Camera, CircleCheck, FlaskConical, ImagePlus, Leaf, LoaderCircle,
   LockKeyhole, Maximize2, ScanLine, Upload, X,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { SectionLink } from './SectionLink'
 import { verifiedResultGuide } from './catalog'
-import { Credentials } from './AccountPages'
-import { useAccount } from './auth'
 import { clearGlow, positionGlow } from './motion'
 import exampleImage from './leaf-example.webp'
 import { cropOptions, requestPrediction, samplePrediction } from './prediction'
@@ -28,11 +27,14 @@ type Analysis =
   | { stage: 'result'; prediction: Prediction }
 
 function PredictionCard({ result, sample }: { result: Prediction; sample: boolean }) {
+  const { search } = useLocation()
   const status = result.status
   const guide = !sample && status === 'likely'
     ? verifiedResultGuide(result.guide_id, result.leaf_class.id)
     : undefined
   const previewGuide = guide?.publication === 'preview'
+  const guideParams = new URLSearchParams(search)
+  if (guide) guideParams.set('entry', guide.slug)
   const Icon = status === 'healthy' ? CircleCheck : status === 'likely' ? Leaf : AlertCircle
   const title = status === 'uncertain'
     ? 'We couldn’t identify this leaf confidently'
@@ -60,25 +62,21 @@ function PredictionCard({ result, sample }: { result: Prediction; sample: boolea
         </>
       )}
       <div className="result-links">
-        <Link className="text-link" to={guide ? '/disease-library/' + guide.slug : '/disease-library'}>
-          {guide ? (previewGuide ? 'Open guide preview' : 'Read the guide') : 'Browse the library'}
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        {guide ? (
+          <Link className="text-link" to={{ pathname: '/', search: guideParams.toString(), hash: '#disease-library' }}>
+            {previewGuide ? 'Open guide preview' : 'Read the guide'} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : (
+          <SectionLink className="text-link" to="#disease-library">
+            Browse the library <ArrowRight size={16} aria-hidden="true" />
+          </SectionLink>
+        )}
       </div>
     </article>
   )
 }
 
-export function PhotoPicker({ full = false, onScannedPhoto }: {
-  full?: boolean
-  onScannedPhoto?: (url: string | undefined) => void
-}) {
-  const { account, loading } = useAccount()
-  const accountId = account?.id
-  const lastAccount = useRef(accountId)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const dialogClose = useRef<HTMLButtonElement>(null)
-  const [pendingSignIn, setPendingSignIn] = useState(false)
+export function PhotoPicker({ onScannedPhoto }: { onScannedPhoto: (url?: string) => void }) {
   const input = useRef<HTMLInputElement>(null)
   const camera = useRef<HTMLInputElement>(null)
   const chooseButton = useRef<HTMLButtonElement>(null)
@@ -108,7 +106,7 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
     inFlight.current?.abort()
     inFlight.current = null
     setAnalysis({ stage: 'idle' })
-    onScannedPhoto?.(undefined)
+    onScannedPhoto()
   }
 
   function select(photo: SelectedPhoto) {
@@ -117,7 +115,6 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
     setReady(false)
     setMessage('Opening your photo.')
     setPreview(photo)
-    setPendingSignIn(photo.kind === 'file' && !accountId)
   }
 
   function choose(files: FileList | null) {
@@ -152,7 +149,6 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
   function remove() {
     resetAnalysis()
     setPreview(null)
-    setPendingSignIn(false)
     setReady(false)
     setError('')
     setMessage('Photo removed.')
@@ -168,10 +164,6 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
       return
     }
 
-    if (!accountId) {
-      setPendingSignIn(true)
-      return
-    }
     const request = new AbortController()
     inFlight.current = request
     setAnalysis({ stage: 'processing' })
@@ -184,39 +176,15 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
       setMessage('')
       return
     }
-    onScannedPhoto?.(preview.url)
     setAnalysis({ stage: 'result', prediction: outcome.prediction })
+    onScannedPhoto(preview.url)
     setMessage(outcome.prediction.status === 'uncertain' ? 'Analysis complete. The result is uncertain.' : 'Analysis complete.')
   }
-
-  const resumeAnalysis = useEffectEvent(() => {
-    setPendingSignIn(false)
-    dialog.current?.close()
-    void analyze()
-  })
-  const clearPreviousAccount = useEffectEvent(() => {
-    if (lastAccount.current && lastAccount.current !== accountId) remove()
-    lastAccount.current = accountId
-  })
-
-  useEffect(() => {
-    clearPreviousAccount()
-  }, [accountId])
-
-  useEffect(() => {
-    if (!pendingSignIn || !ready || loading) return
-    if (accountId) {
-      resumeAnalysis()
-    } else if (dialog.current && !dialog.current.open) {
-      dialog.current.showModal()
-      dialogClose.current?.focus()
-    }
-  }, [pendingSignIn, ready, loading, accountId])
 
   const displayedError = error || (analysis.stage === 'error' ? analysis.message : '')
 
   return (
-    <div className={full ? 'detect-grid' : undefined}>
+    <div className="scan-workflow">
       <section className="photo-picker" aria-label="Preview a leaf photo">
         <div
           className="drop-zone"
@@ -248,7 +216,6 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
                 onError={() => {
                   resetAnalysis()
                   setPreview(null)
-                  setPendingSignIn(false)
                   setReady(false)
                   setMessage('')
                   setError('We couldn’t open this photo. Try another JPEG, PNG, or WebP.')
@@ -306,28 +273,11 @@ export function PhotoPicker({ full = false, onScannedPhoto }: {
         {displayedError && <p className="photo-feedback error-feedback" role="alert">
           <AlertCircle size={16} aria-hidden="true" /> {displayedError}
         </p>}
-        <p className="picker-note"><LockKeyhole size={14} aria-hidden="true" /> The preview stays in your browser until analysis starts.</p>
-        <dialog ref={dialog} className="example-dialog sign-in-dialog" aria-labelledby="scan-sign-in-title"
-          onClose={() => { setPendingSignIn(false); chooseButton.current?.focus() }}>
-          <div className="dialog-heading">
-            <h2 id="scan-sign-in-title">Sign in to get insights</h2>
-            <button ref={dialogClose} className="icon-button" type="button" aria-label="Close sign-in"
-              onClick={() => dialog.current?.close()}><X size={21} aria-hidden="true" /></button>
-          </div>
-          <p>Sign in and Leaf Lab will analyze your selected photo automatically.</p>
-          {pendingSignIn && <Credentials inDialog />}
-        </dialog>
+        <p className="picker-note"><LockKeyhole size={14} aria-hidden="true" /> The preview stays in your browser until you analyze it.</p>
       </section>
       {analysis.stage === 'result' ? (
         <PredictionCard result={analysis.prediction} sample={sample} />
-      ) : full && (
-        <article className="info-panel prediction-panel">
-          <span className="feature-icon"><ScanLine size={22} aria-hidden="true" /></span>
-          <h2>Frame one leaf</h2>
-          <p>Use good light and keep the leaf in focus. Try the sample to see the result layout.</p>
-          <Link className="text-link" to="/faq">See photo tips <ArrowRight size={16} aria-hidden="true" /></Link>
-        </article>
-      )}
+      ) : null}
     </div>
   )
 }

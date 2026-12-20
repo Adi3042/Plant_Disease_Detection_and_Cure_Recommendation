@@ -1,23 +1,22 @@
-import { useEffect, useRef, useState, ViewTransition } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, Monitor, Moon, Sprout, Sun, X } from 'lucide-react'
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { About, Contact, Detect, Faq, Home, NotFound, Privacy, Research, Support } from './Pages'
-import { DiseaseLibrary, LibraryEntry } from './DiseaseLibrary'
-import { libraryTitle } from './catalog'
-import { AccountLink, AuthCallback, PasswordPage, ProfilePage, SignInPage } from './AccountPages'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { SectionLink } from './SectionLink'
+import { About, Contact, Faq, Home, Privacy, Research } from './Pages'
+import { DiseaseLibrary } from './DiseaseLibrary'
+import { classesBySlug, cropsById } from './catalog'
 
 const primaryLinks = [
-  { to: '/detect', label: 'Detect' },
-  { to: '/disease-library', label: 'Disease Library' },
-  { to: '/research', label: 'Research' },
+  { to: '#detect', label: 'Detect' },
+  { to: '#disease-library', label: 'Disease Library' },
+  { to: '#research', label: 'Research' },
+  { to: '#contact', label: 'Contact Us' },
 ]
 
 const secondaryLinks = [
-  { to: '/about', label: 'About' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/support', label: 'Support' },
-  { to: '/contact', label: 'Contact Us' },
-  { to: '/privacy', label: 'Privacy' },
+  { to: '#about', label: 'About' },
+  { to: '#faq', label: 'FAQ' },
+  { to: '#privacy', label: 'Privacy' },
 ]
 
 const themeOptions = ['system', 'light', 'dark'] as const
@@ -61,10 +60,10 @@ function ThemeSelect() {
 
 function Brand({ onClick }: { onClick?: () => void }) {
   return (
-    <Link className="brand" to="/" aria-label="Leaf Lab home" onClick={onClick}>
+    <SectionLink className="brand" to="#top" aria-label="Leaf Lab home" onClick={onClick}>
       <span className="brand-icon"><Sprout size={23} strokeWidth={1.8} aria-hidden="true" /></span>
       <span>Leaf Lab</span>
-    </Link>
+    </SectionLink>
   )
 }
 
@@ -96,14 +95,13 @@ function Header() {
       <div className="layout header-content">
         <Brand onClick={closeMenu} />
         <nav ref={navigation} id="primary-navigation" className="site-nav" data-open={open} aria-label="Main">
-          {primaryLinks.map(({ to, label }) => <NavLink key={to} to={to} onClick={closeMenu}>{label}</NavLink>)}
+          {primaryLinks.map(({ to, label }) => <SectionLink key={to} to={to} aria-current={location.hash === to ? 'location' : undefined} onClick={closeMenu}>{label}</SectionLink>)}
           <div className="mobile-nav-secondary">
-            {secondaryLinks.map(({ to, label }) => <NavLink key={to} to={to} onClick={closeMenu}>{label}</NavLink>)}
+            {secondaryLinks.map(({ to, label }) => <SectionLink key={to} to={to} aria-current={location.hash === to ? 'location' : undefined} onClick={closeMenu}>{label}</SectionLink>)}
           </div>
         </nav>
         <div className="header-actions">
           <ThemeSelect />
-          <AccountLink />
           <button
             className="icon-button menu-button"
             ref={menuButton}
@@ -117,6 +115,7 @@ function Header() {
           </button>
         </div>
       </div>
+      <div className="reading-progress" aria-hidden="true" />
     </header>
   )
 }
@@ -127,62 +126,57 @@ function Footer() {
       <div className="layout footer-content">
         <Brand />
         <nav aria-label="Footer">
-          {secondaryLinks.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
+          {[{ to: '#contact', label: 'Contact Us' }, ...secondaryLinks].map(({ to, label }) => <SectionLink key={to} to={to}>{label}</SectionLink>)}
         </nav>
       </div>
     </footer>
   )
 }
 
+function legacyLocation(pathname: string, search: string) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const section = path.slice(1)
+  const slug = path.match(/^\/disease-library\/([^/]+)$/)?.[1]
+  const params = new URLSearchParams(search)
+  if (slug && cropsById.has(slug)) params.set('crop', slug)
+  if (slug && classesBySlug.has(slug)) params.set('entry', slug)
+  const hash = slug ? '#disease-library'
+    : path === '/support' ? '#contact'
+    : [...primaryLinks, ...secondaryLinks].find(({ to }) => to === '#' + section)?.to ?? '#top'
+  return { pathname: '/', search: params.toString(), hash }
+}
+
 export function App() {
-  const { pathname } = useLocation()
-  const main = useRef<HTMLElement>(null)
-  const previousPath = useRef(pathname)
+  const { pathname, search, hash } = useLocation()
+  const navigate = useNavigate()
+  const lastSection = useRef('')
 
   useEffect(() => {
-    const links = [...primaryLinks, ...secondaryLinks,
-      { to: '/profile', label: 'Profile' }, { to: '/sign-in', label: 'Sign in' },
-      { to: '/sign-up', label: 'Create an account' }, { to: '/reset-password', label: 'Your password' },
-      { to: '/auth/callback', label: 'Account confirmation' },
-    ]
-    const path = pathname.replace(/\/+$/, '') || '/'
-    const librarySlug = path.match(/^\/disease-library\/([^/]+)$/)?.[1]
-    const label = librarySlug ? libraryTitle(librarySlug) : links.find(({ to }) => path === to)?.label
-    document.title = path === '/' ? 'Leaf Lab · Plant leaf photo preview' : (label ?? 'Page not found') + ' · Leaf Lab'
-    if (previousPath.current !== pathname) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      main.current?.focus({ preventScroll: true })
-      previousPath.current = pathname
+    if (pathname !== '/') {
+      void navigate(legacyLocation(pathname, search), { replace: true })
+      return
     }
-  }, [pathname])
+    if (lastSection.current === hash) return
+    lastSection.current = hash
+    if (!hash || classesBySlug.has(new URLSearchParams(search).get('entry') ?? '')) return
+    const target = document.getElementById(hash.slice(1))
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'start' })
+  }, [hash, navigate, pathname, search])
 
   return (
     <>
+      <div id="top" tabIndex={-1} />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
-      <main ref={main} tabIndex={-1} id="main-content">
-        <ViewTransition key={pathname} name="leaf-route" default="none" share="route-fade">
-          <div>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/detect" element={<Detect />} />
-              <Route path="/disease-library" element={<DiseaseLibrary />} />
-              <Route path="/disease-library/:slug" element={<LibraryEntry />} />
-              <Route path="/research" element={<Research />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/faq" element={<Faq />} />
-              <Route path="/support" element={<Support />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/sign-in" element={<SignInPage />} />
-              <Route path="/sign-up" element={<SignInPage signup />} />
-              <Route path="/reset-password" element={<PasswordPage />} />
-              <Route path="/auth/callback" element={<AuthCallback />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </div>
-        </ViewTransition>
+      <main tabIndex={-1} id="main-content">
+        <Home />
+        <DiseaseLibrary />
+        <Research />
+        <About />
+        <Faq />
+        <Contact />
+        <Privacy />
       </main>
       <Footer />
     </>

@@ -6,23 +6,36 @@
 
 .hero-scene {
   isolation: isolate;
+  overflow: clip;
   position: relative;
   background:
-    radial-gradient(ellipse at var(--aurora-origin, 84%) 21%, light-dark(#dcebd4, #18372a), transparent 53%),
-    radial-gradient(ellipse at 12% 44%, light-dark(oklch(.95 .04 119), oklch(.3 .037 133)), transparent 57%),
-    var(--canvas);
+    radial-gradient(ellipse at var(--aurora-origin, 84%) 21%, light-dark(#cce2bf9e, #28695161), transparent 60%),
+    radial-gradient(ellipse at 9% 55%, light-dark(#deead389, #40385a46), transparent 58%);
 }
 
-.hero-scene::before {
+.hero-art { position: relative; isolation: isolate; min-width: 0; }
+.hero-art::before, .hero-art::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--accent) .6px, transparent .6px);
-  background-size: 5px 5px;
-  mask-image: radial-gradient(ellipse at 80% 18%, black, transparent 68%);
-  opacity: .12;
-  pointer-events: none;
   z-index: -1;
+  inset: 5% -2% 7%;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 46% 54% 48% 52%;
+  pointer-events: none;
+}
+.hero-art::before { transform: rotate(12deg) scaleY(1.08); }
+.hero-art::after { transform: rotate(-13deg) scaleY(1.08); }
+
+.hero-content h1 > span { display: block; }
+
+.reading-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
 }
 
 .hero-content h1 em {
@@ -53,7 +66,7 @@
   background: color-mix(in srgb, var(--canvas) 88%, transparent);
   backdrop-filter: blur(10px);
 }
-.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px var(--accent); }
+.site-nav a[aria-current="location"] { box-shadow: inset 0 -2px var(--accent); }
 .picker-actions .text-link { min-width: 2.75rem; }
 
 .feature-card {
@@ -94,7 +107,11 @@
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  .hero-scene { animation: settle-aurora 900ms ease-out; }
+  .hero-scene { animation: settle-aurora 1600ms ease-out; }
+  .hero-content h1 > span { animation: leaf-text-reveal 490ms ease-out both; }
+  .hero-art::before { animation: settle-orbit 1050ms ease-out; }
+  .leaf-figure[data-scanned="true"] > img { animation: scan-photo-reveal 420ms ease-out both; }
+  .library-dialog[open] { animation: leaf-rise 230ms ease-out both; }
   .hero-content h1 em { animation: leaf-text-reveal 450ms 55ms ease-out both; }
   .hero-intro { animation: leaf-rise 360ms 110ms ease-out both; }
   .hero-content .photo-picker { animation: leaf-rise 370ms 175ms ease-out both; }
@@ -127,10 +144,26 @@
       animation-range: entry 0% entry 96%;
     }
     .home-explore .feature-card:focus-visible, .guide-card:focus-visible { animation: none; }
-    .hero-scene::before {
-      animation: drift-grain linear both;
+    main > .page-shell > .page-heading {
+      animation: heading-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 95%;
+    }
+    .reading-progress {
+      animation: reading-progress linear both;
       animation-timeline: scroll(root block);
-      animation-range: 0 28rem;
+    }
+    @media (min-width: 56rem) and (pointer: fine) {
+      .hero-art::after {
+        animation: orbit-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 36rem;
+      }
+      .leaf-figure:not([data-scanned="true"]) > img {
+        animation: leaf-parallax linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 36rem;
+      }
     }
   }
 
@@ -146,15 +179,6 @@
     .choose-photo:active::before { animation: leaf-ripple 300ms ease-out; }
   }
 
-  ::view-transition-group(.route-fade) { animation-duration: 160ms; pointer-events: none; }
-  ::view-transition-old(.route-fade) { animation: route-out 110ms ease-out both; }
-  ::view-transition-new(.route-fade) { animation: route-in 160ms ease-out both; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) { animation: none; }
 }
 
 @keyframes settle-aurora { from { --aurora-origin: 75%; } }
@@ -175,8 +199,14 @@
   from { opacity: .88; translate: 0 .45rem; }
   to { opacity: 1; translate: 0; }
 }
-@keyframes drift-grain { to { background-position: 0 16px; } }
+@keyframes heading-reveal {
+  from { opacity: .5; translate: 0 1.1rem; }
+  to { opacity: 1; translate: 0; }
+}
+@keyframes reading-progress { to { transform: scaleX(1); } }
+@keyframes settle-orbit { from { rotate: -10deg; opacity: .15; } }
+@keyframes orbit-drift { to { rotate: -12deg; translate: 0 1rem; } }
+@keyframes leaf-parallax { from { transform: scale(1.055); } to { transform: scale(1.075) translateY(1.25%); } }
+@keyframes scan-photo-reveal { from { opacity: .57; filter: saturate(.65); } }
 @keyframes photo-shimmer { to { background-position: -135% 0; opacity: 0; } }
 @keyframes leaf-ripple { from { scale: .65; } to { scale: 1; } }
-@keyframes route-out { to { opacity: .25; } }
-@keyframes route-in { from { opacity: .65; } to { opacity: 1; } }

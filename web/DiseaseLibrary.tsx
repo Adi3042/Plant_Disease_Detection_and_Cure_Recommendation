@@ -1,16 +1,16 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft, ArrowUpRight, BookOpenText, CameraOff, Check, CircleHelp, Leaf, Maximize2, Search, X,
+  ArrowUpRight, BookOpenText, CameraOff, Check, CircleHelp, Leaf, Maximize2, Search, X,
 } from 'lucide-react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   catalog, classesBySlug, cropsById, guideForClass, photoUrl, searchLibrary, visibleGuides,
 } from './catalog'
-import type { ClassEntry, Crop, Guide, GuidePhoto } from './catalog'
-import { NotFound } from './Pages'
+import type { ClassEntry, Guide, GuidePhoto } from './catalog'
 import './library.css'
 
-const libraryPath = '/disease-library'
+const libraryHash = '#disease-library'
+type LibraryLink = (name: string, value: string) => { pathname: string; search: string; hash: string }
 const kindLabel = { healthy: 'Healthy label', disease: 'Disease label', under_review: 'Label under review' }
 
 function Photo({ photo }: { photo: GuidePhoto }) {
@@ -22,7 +22,7 @@ function Photo({ photo }: { photo: GuidePhoto }) {
   return <img alt={photo.alt} src={url} loading="lazy" decoding="async" onError={() => setFailed(true)} />
 }
 
-function FeaturedGuides() {
+function FeaturedGuides({ to }: { to: LibraryLink }) {
   if (!visibleGuides.length) return null
   return (
     <section aria-labelledby="guide-heading" className="library-section">
@@ -33,7 +33,7 @@ function FeaturedGuides() {
           if (!entry) return null
           const photo = guide.photos[0]
           return (
-            <Link key={guide.slug} className="guide-card" to={libraryPath + '/' + guide.slug}>
+            <Link key={guide.slug} className="guide-card" to={to('entry', guide.slug)}>
               <div className="guide-card-image">
                 {photo ? <Photo photo={photo} /> : <BookOpenText aria-hidden="true" size={27} />}
               </div>
@@ -52,11 +52,11 @@ function FeaturedGuides() {
   )
 }
 
-function ConditionLink({ entry }: { entry: ClassEntry }) {
+function ConditionLink({ entry, to }: { entry: ClassEntry; to: LibraryLink }) {
   const hasGuide = !!guideForClass(entry.id)
   const Icon = hasGuide ? BookOpenText : entry.kind === 'healthy' ? Check : Leaf
   return (
-    <Link className="condition-link" to={libraryPath + '/' + entry.slug}>
+    <Link className="condition-link" to={to('entry', entry.slug)}>
       <span className="feature-icon"><Icon aria-hidden="true" size={18} /></span>
       <span className="condition-text">
         <strong>{entry.label}</strong>
@@ -67,35 +67,42 @@ function ConditionLink({ entry }: { entry: ClassEntry }) {
   )
 }
 
-export function DiseaseLibrary({ crop }: { crop?: Crop }) {
-  const [params, setParams] = useSearchParams()
+export function DiseaseLibrary() {
+  const { search, hash } = useLocation()
+  const navigate = useNavigate()
+  const params = new URLSearchParams(search)
+  const activeEntry = classesBySlug.get(params.get('entry') ?? '')
   const query = params.get('q') ?? ''
-  const chosenCrop = crop?.id ?? (params.get('crop') ?? '')
+  const chosenCrop = params.get('crop') ?? ''
   const selectedCrop = cropsById.has(chosenCrop) ? chosenCrop : ''
   const status = params.get('status')
   const kind = status === 'healthy' || status === 'disease' ? status : ''
   const matches = searchLibrary(query, selectedCrop, kind)
   const filtered = !!(query || kind || selectedCrop)
 
+  const linkTo: LibraryLink = (name, value) => {
+    const next = new URLSearchParams(params)
+    if (value) next.set(name, value)
+    else next.delete(name)
+    if (name === 'crop') next.delete('entry')
+    return { pathname: '/', search: next.toString(), hash: libraryHash }
+  }
+
   function changeFilter(name: string, value: string) {
-    setParams((current) => {
-      const next = new URLSearchParams(current)
-      if (value) next.set(name, value)
-      else next.delete(name)
-      return next
-    }, { replace: true })
+    void navigate({ ...linkTo(name, value), hash }, { replace: true })
   }
 
   function reset() {
-    setParams({}, { replace: true })
+    const next = new URLSearchParams(params)
+    for (const key of ['q', 'crop', 'status']) next.delete(key)
+    void navigate({ search: next.toString(), hash }, { replace: true })
   }
 
   return (
-    <div className="layout page-shell library-shell">
-      {crop && <Link className="text-link library-back" to={libraryPath}><ArrowLeft size={16} aria-hidden="true" /> All crops</Link>}
+    <section className="layout page-shell library-shell" id="disease-library" tabIndex={-1} aria-labelledby="library-title">
       <header className="page-heading library-heading">
-        <h1>{crop ? crop.label : 'Disease Library'}</h1>
-        <p>{crop ? 'Browse conditions and healthy leaf labels for this crop.' : 'Find a crop, compare symptoms, or browse the model’s leaf labels.'}</p>
+        <h2 id="library-title">Disease Library</h2>
+        <p>Find a crop, compare symptoms, or browse the model’s leaf labels.</p>
       </header>
 
       <form className="library-filters" role="search" aria-label="Filter the disease library" onSubmit={(event) => event.preventDefault()}>
@@ -109,15 +116,13 @@ export function DiseaseLibrary({ crop }: { crop?: Crop }) {
             />
           </span>
         </label>
-        {!crop && (
-          <div className="library-field">
-            <label htmlFor="library-crop">Crop</label>
-            <select id="library-crop" value={selectedCrop} onChange={(event) => changeFilter('crop', event.currentTarget.value)}>
-              <option value="">All crops</option>
-              {catalog.crops.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-            </select>
-          </div>
-        )}
+        <div className="library-field">
+          <label htmlFor="library-crop">Crop</label>
+          <select id="library-crop" value={selectedCrop} onChange={(event) => changeFilter('crop', event.currentTarget.value)}>
+            <option value="">All crops</option>
+            {catalog.crops.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+          </select>
+        </div>
         <div className="library-field">
           <label htmlFor="library-kind">Label type</label>
           <select id="library-kind" value={kind} onChange={(event) => changeFilter('status', event.currentTarget.value)}>
@@ -126,16 +131,16 @@ export function DiseaseLibrary({ crop }: { crop?: Crop }) {
             <option value="disease">Disease</option>
           </select>
         </div>
-        {filtered && matches.length > 0 && (!crop || query || kind) && (
+        {filtered && matches.length > 0 && (
           <button className="button secondary library-clear" type="button" onClick={reset}>Clear filters</button>
         )}
       </form>
 
-      {!filtered && <FeaturedGuides />}
+      {!filtered && <FeaturedGuides to={linkTo} />}
 
       <section aria-labelledby="conditions-heading" className="library-section">
         <div className="section-heading library-results-heading">
-          <h2 id="conditions-heading">{crop ? 'Conditions' : 'Conditions by crop'}</h2>
+          <h2 id="conditions-heading">Conditions by crop</h2>
           <p role="status">{matches.length} {matches.length === 1 ? 'entry' : 'entries'}</p>
         </div>
         {!matches.length ? (
@@ -150,15 +155,17 @@ export function DiseaseLibrary({ crop }: { crop?: Crop }) {
           if (!entries.length) return null
           return (
             <section className="crop-group" key={option.id} aria-label={option.label}>
-              {!crop && <h3><Link to={libraryPath + '/' + option.id}>{option.label}</Link></h3>}
+              <h3><Link to={linkTo('crop', option.id)}>{option.label}</Link></h3>
               <ul className="condition-grid">
-                {entries.map((entry) => <li key={entry.id}><ConditionLink entry={entry} /></li>)}
+                {entries.map((entry) => <li key={entry.id}><ConditionLink entry={entry} to={linkTo} /></li>)}
               </ul>
             </section>
           )
         })}
       </section>
-    </div>
+      {activeEntry && <LibraryEntry key={activeEntry.slug} entry={activeEntry} to={linkTo}
+        onDismiss={() => changeFilter('entry', '')} />}
+    </section>
   )
 }
 
@@ -193,6 +200,7 @@ function Gallery({ photos }: { photos: GuidePhoto[] }) {
       ))}
       <dialog
         ref={dialog} className="example-dialog gallery-dialog" aria-labelledby="gallery-dialog-title"
+        onCancel={(event) => event.stopPropagation()}
         onClose={() => { setSelected(null); trigger.current?.focus() }}
       >
         <div className="dialog-heading">
@@ -253,43 +261,61 @@ function GuideContent({ guide, reference }: { guide: Guide; reference?: GuidePho
   )
 }
 
-export function LibraryEntry() {
-  const { slug = '' } = useParams()
-  const crop = cropsById.get(slug)
-  if (crop) return <DiseaseLibrary crop={crop} />
-
-  const entry = classesBySlug.get(slug)
-  if (!entry) return <NotFound />
+function LibraryEntry({ entry, to, onDismiss }: { entry: ClassEntry; to: LibraryLink; onDismiss: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const close = useRef<HTMLButtonElement>(null)
   const guide = guideForClass(entry.id)
   const cropName = cropsById.get(entry.crop_id)?.label
 
+  useEffect(() => {
+    const panel = dialog.current
+    const opener = document.activeElement
+    const library = document.getElementById('disease-library')
+    if (opener === document.body) library?.scrollIntoView({ behavior: 'instant' })
+    panel?.showModal()
+    close.current?.focus()
+    return () => {
+      panel?.close()
+      if (opener instanceof HTMLElement && opener !== document.body && opener.isConnected) {
+        opener.focus({ preventScroll: true })
+      } else {
+        library?.focus({ preventScroll: true })
+      }
+    }
+  }, [])
+
   return (
-    <article className="layout page-shell library-shell">
-      <Link className="text-link library-back" to={libraryPath}><ArrowLeft size={16} aria-hidden="true" /> Back to the library</Link>
-      <header className="page-heading guide-heading">
-        <p className="guide-eyebrow">{cropName} · {kindLabel[entry.kind]}</p>
-        <h1>{entry.label}</h1>
-        {guide && <p>{guide.summary}</p>}
-      </header>
-      {guide?.publication === 'preview' && (
-        <p className="guide-preview-note"><BookOpenText size={18} aria-hidden="true" />
-          Guide preview. Sources and image credits are checked. Agronomic approval is pending.
-        </p>
-      )}
-      {guide ? <GuideContent guide={guide} reference={entry.reference_photo} /> : (
-        <div className="guide-body">
-          <section className="info-panel">
-            <h2>Reviewed guide pending</h2>
-            <p>{entry.kind === 'healthy'
-              ? 'A healthy label describes the photo match. Keep monitoring for changes.'
-              : 'Explore the crop’s other entries or ask a local plant adviser about the symptoms.'}</p>
-            <Link className="text-link" to={libraryPath + '/' + entry.crop_id}>
-              Browse {cropName} <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </section>
-          {entry.reference_photo && <Gallery photos={[entry.reference_photo]} />}
-        </div>
-      )}
-    </article>
+    <dialog ref={dialog} className="library-dialog" aria-labelledby="entry-title"
+      onCancel={(event) => { event.preventDefault(); onDismiss() }}>
+      <article className="library-detail">
+        <header className="page-heading guide-heading">
+          <button ref={close} className="icon-button entry-close" type="button" aria-label="Close entry" onClick={onDismiss}>
+            <X size={21} aria-hidden="true" />
+          </button>
+          <p className="guide-eyebrow">{cropName} · {kindLabel[entry.kind]}</p>
+          <h2 id="entry-title">{entry.label}</h2>
+          {guide && <p>{guide.summary}</p>}
+        </header>
+        {guide?.publication === 'preview' && (
+          <p className="guide-preview-note"><BookOpenText size={18} aria-hidden="true" />
+            Guide preview. Sources and image credits are checked. Agronomic approval is pending.
+          </p>
+        )}
+        {guide ? <GuideContent guide={guide} reference={entry.reference_photo} /> : (
+          <div className="guide-body">
+            <section className="info-panel">
+              <h2>Reviewed guide pending</h2>
+              <p>{entry.kind === 'healthy'
+                ? 'A healthy label describes the photo match. Keep monitoring for changes.'
+                : 'Explore the crop’s other entries or ask a local plant adviser about the symptoms.'}</p>
+              <Link className="text-link" to={to('crop', entry.crop_id)}>
+                Browse {cropName} <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </section>
+            {entry.reference_photo && <Gallery photos={[entry.reference_photo]} />}
+          </div>
+        )}
+      </article>
+    </dialog>
   )
 }

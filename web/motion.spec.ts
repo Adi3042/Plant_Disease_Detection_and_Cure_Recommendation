@@ -15,8 +15,8 @@ test('desktop pointer moves the glow within the Home card', async ({ page }) => 
   await card.focus()
   await expect(card).toHaveCSS('outline-width', '2px')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('heading', { level: 1, name: 'Disease Library' })).toBeVisible()
-  await expect(page.getByRole('main')).toBeFocused()
+  await expect(page.getByRole('heading', { level: 2, name: 'Disease Library' })).toBeVisible()
+  await expect(page.locator('#disease-library')).toBeFocused()
 })
 
 test('reduced motion keeps the hero, cards and photo controls still', async ({ page }) => {
@@ -27,6 +27,9 @@ test('reduced motion keeps the hero, cards and photo controls still', async ({ p
   await expect(heading.locator('em')).toHaveCSS('animation-name', 'none')
   await expect(figure).toHaveCSS('animation-name', 'none')
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
+  await expect(page.locator('body')).toHaveCSS('background-image', /radial-gradient/)
+  await expect(page.locator('.reading-progress')).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('#contact .page-heading')).toHaveCSS('animation-name', 'none')
   const card = page.getByRole('link', { name: /Disease Library Search crops/ })
   await card.hover()
   await expect(card).toHaveCSS('transform', 'none')
