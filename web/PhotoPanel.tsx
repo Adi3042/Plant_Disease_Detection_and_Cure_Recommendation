@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { verifiedResultGuide } from './catalog'
+import { clearGlow, positionGlow } from './motion'
 import exampleImage from './leaf-example.webp'
 import { cropOptions, requestPrediction, samplePrediction } from './prediction'
 import type { Prediction } from './prediction'
@@ -192,7 +193,7 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
           <input ref={input} type="file" accept={acceptedFiles} hidden onChange={onInput} />
           {showCamera && <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={onInput} />}
           {preview && (
-            <div className="photo-preview">
+            <div className="photo-preview" data-processing={analyzing}>
               <img
                 key={preview.url}
                 src={preview.url}
@@ -220,7 +221,11 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
               <strong>{preview?.kind === 'file' ? preview.file.name : sample ? 'Illustrated sample' : 'Drop a leaf photo here'}</strong>
               <small>JPEG, PNG, or WebP · Up to 10 MB</small>
             </div>
-            <button ref={chooseButton} className="button primary choose-photo" type="button" onClick={() => input.current?.click()}>
+            <button
+              ref={chooseButton} className="button primary choose-photo" type="button"
+              onPointerMove={positionGlow} onPointerLeave={clearGlow}
+              onClick={() => input.current?.click()}
+            >
               {sample ? 'Upload my photo' : preview ? 'Replace photo' : 'Choose photo'} <Upload size={16} aria-hidden="true" />
             </button>
           </div>

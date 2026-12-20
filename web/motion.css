@@ -1,0 +1,182 @@
+@property --aurora-origin {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 84%;
+}
+
+.hero-scene {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at var(--aurora-origin, 84%) 21%, light-dark(#dcebd4, #18372a), transparent 53%),
+    radial-gradient(ellipse at 12% 44%, light-dark(oklch(.95 .04 119), oklch(.3 .037 133)), transparent 57%),
+    var(--canvas);
+}
+
+.hero-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--accent) .6px, transparent .6px);
+  background-size: 5px 5px;
+  mask-image: radial-gradient(ellipse at 80% 18%, black, transparent 68%);
+  opacity: .12;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-content h1 em {
+  background-image: linear-gradient(120deg, var(--display-accent), light-dark(#174e3d, #c6e8a2) 82%);
+  background-clip: text;
+  color: transparent;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+
+.leaf-figure {
+  border-color: transparent;
+  background:
+    linear-gradient(#0d2117, #0d2117) padding-box,
+    linear-gradient(135deg, #a5c19e, #31624a 43%, #739b73) border-box;
+  box-shadow: 0 8px 18px var(--shadow), 0 25px 54px var(--shadow);
+}
+
+.hero-content .drop-zone:not([data-dragging="true"]) {
+  background: color-mix(in srgb, var(--panel) 79%, transparent);
+  backdrop-filter: blur(12px);
+}
+.drop-zone:has(.choose-photo:focus-visible) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.site-header {
+  background: color-mix(in srgb, var(--canvas) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px var(--accent); }
+.picker-actions .text-link { min-width: 2.75rem; }
+
+.feature-card {
+  background: var(--panel) radial-gradient(
+    circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    color-mix(in srgb, var(--accent) 15%, transparent),
+    transparent 8rem
+  ) no-repeat;
+}
+.feature-card:not(:hover, :focus-visible) { background-image: none; }
+.choose-photo { isolation: isolate; position: relative; }
+.choose-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #ffffff2b, transparent 72%);
+  opacity: 0;
+}
+.choose-photo:is(:hover, :focus-visible, :active)::before { opacity: 1; }
+.photo-preview .remove-photo { z-index: 1; }
+
+@supports (container-type: inline-size) {
+  .home-explore { container: explore / inline-size; }
+
+  @container explore (min-width: 68rem) {
+    .home-explore .card-grid { grid-template-columns: 1.22fr .89fr .89fr; }
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-content h1 em { background-image: none; color: CanvasText; }
+  .leaf-figure { border-color: CanvasText; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .hero-scene { animation: settle-aurora 900ms ease-out; }
+  .hero-content h1 em { animation: leaf-text-reveal 450ms 55ms ease-out both; }
+  .hero-intro { animation: leaf-rise 360ms 110ms ease-out both; }
+  .hero-content .photo-picker { animation: leaf-rise 370ms 175ms ease-out both; }
+  .home-hero .leaf-figure { animation: leaf-appear 410ms 85ms ease-out both; }
+  .leaf-figure .frame-guide { animation: frame-settle 330ms 260ms ease-out both; }
+  .hero-content .photo-picker:focus-within { animation: none; }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: .23em;
+    transition: text-decoration-color 175ms ease;
+  }
+  .text-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+  .photo-preview[data-processing="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 35%, #d3eddd59 50%, transparent 65%) 110% 0 / 240% 100%;
+    animation: photo-shimmer 1.2s ease 3;
+  }
+  .prediction-panel[data-result] { animation: leaf-rise 200ms ease-out both; }
+
+  @supports (animation-timeline: view()) {
+    .home-explore .feature-card, .guide-card {
+      animation: scroll-card-reveal linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 96%;
+    }
+    .home-explore .feature-card:focus-visible, .guide-card:focus-visible { animation: none; }
+    .hero-scene::before {
+      animation: drift-grain linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 28rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-explore .feature-card:hover {
+      transform: perspective(680px) translateY(-4px) scale(1.018)
+        rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    }
+    .leaf-figure > img, .guide-card-image img { transition: scale 200ms ease, filter 200ms ease; }
+    .leaf-figure:hover > img, .guide-card:hover img { scale: 1.028; filter: saturate(1.07); }
+    .choose-photo svg { translate: var(--icon-shift, 0px) 0; transition: translate 170ms ease; }
+    .choose-photo::before { transition: opacity 160ms ease, scale 180ms ease; }
+    .choose-photo:active::before { animation: leaf-ripple 300ms ease-out; }
+  }
+
+  ::view-transition-group(.route-fade) { animation-duration: 160ms; pointer-events: none; }
+  ::view-transition-old(.route-fade) { animation: route-out 110ms ease-out both; }
+  ::view-transition-new(.route-fade) { animation: route-in 160ms ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none; }
+}
+
+@keyframes settle-aurora { from { --aurora-origin: 75%; } }
+@keyframes leaf-text-reveal {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0 0 0); }
+}
+@keyframes leaf-rise {
+  from { opacity: .84; translate: 0 .45rem; }
+  to { opacity: 1; translate: 0; }
+}
+@keyframes leaf-appear {
+  from { translate: .65rem 0; opacity: .9; }
+  to { translate: 0; opacity: 1; }
+}
+@keyframes frame-settle { from { opacity: .5; scale: 1.035; } }
+@keyframes scroll-card-reveal {
+  from { opacity: .88; translate: 0 .45rem; }
+  to { opacity: 1; translate: 0; }
+}
+@keyframes drift-grain { to { background-position: 0 16px; } }
+@keyframes photo-shimmer { to { background-position: -135% 0; opacity: 0; } }
+@keyframes leaf-ripple { from { scale: .65; } to { scale: 1; } }
+@keyframes route-out { to { opacity: .25; } }
+@keyframes route-in { from { opacity: .65; } to { opacity: 1; } }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, ViewTransition } from 'react'
 import { ChevronDown, Menu, Monitor, Moon, Sprout, Sun, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { About, Detect, Faq, Home, NotFound, Privacy, Research, Support } from './Pages'
@@ -143,7 +143,7 @@ export function App() {
     const label = librarySlug ? libraryTitle(librarySlug) : links.find(({ to }) => path === to)?.label
     document.title = path === '/' ? 'Leaf Lab · Plant leaf photo preview' : (label ?? 'Page not found') + ' · Leaf Lab'
     if (previousPath.current !== pathname) {
-      window.scrollTo(0, 0)
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       main.current?.focus({ preventScroll: true })
       previousPath.current = pathname
     }
@@ -154,18 +154,22 @@ export function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
       <main ref={main} tabIndex={-1} id="main-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/detect" element={<Detect />} />
-          <Route path="/disease-library" element={<DiseaseLibrary />} />
-          <Route path="/disease-library/:slug" element={<LibraryEntry />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/support" element={<Support />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <ViewTransition key={pathname} name="leaf-route" default="none" share="route-fade">
+          <div>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/detect" element={<Detect />} />
+              <Route path="/disease-library" element={<DiseaseLibrary />} />
+              <Route path="/disease-library/:slug" element={<LibraryEntry />} />
+              <Route path="/research" element={<Research />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/faq" element={<Faq />} />
+              <Route path="/support" element={<Support />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </div>
+        </ViewTransition>
       </main>
       <Footer />
     </>

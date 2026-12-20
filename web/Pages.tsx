@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PhotoExample, PhotoPicker } from './PhotoPanel'
 import { catalog } from './catalog'
+import { clearGlow, positionGlow } from './motion'
 
 const projectUrl = 'https://github.com/Adi3042/Plant_Disease_Detection_and_Cure_Recommendation'
 const paperTitle = 'Plant Disease Detection Using CNN and Keras Tuner: A Deep Learning-Based Approach'
@@ -24,7 +25,7 @@ function Card({ to, title, description, children }: {
   to: string; title: string; description: string; children: ReactNode
 }) {
   return (
-    <Link className="feature-card" to={to}>
+    <Link className="feature-card" to={to} onPointerMove={positionGlow} onPointerLeave={clearGlow}>
       <span className="feature-icon">{children}</span>
       <span className="card-copy"><strong>{title}</strong><small>{description}</small></span>
       <ArrowUpRight className="card-arrow" size={19} aria-hidden="true" />
@@ -35,13 +36,15 @@ function Card({ to, title, description, children }: {
 export function Home() {
   return (
     <>
-      <div className="layout home-hero">
-        <div className="hero-content">
-          <h1>Analyze <em>a leaf.</em></h1>
-          <p className="hero-intro">Start with a clear photo of one leaf. Check the framing or try the sample.</p>
-          <PhotoPicker />
+      <div className="hero-scene">
+        <div className="layout home-hero">
+          <div className="hero-content">
+            <h1>Analyze <em>a leaf.</em></h1>
+            <p className="hero-intro">Start with a clear photo of one leaf. Check the framing or try the sample.</p>
+            <PhotoPicker />
+          </div>
+          <PhotoExample />
         </div>
-        <PhotoExample />
       </div>
       <section className="layout home-explore" aria-labelledby="explore-heading">
         <div className="section-heading">
