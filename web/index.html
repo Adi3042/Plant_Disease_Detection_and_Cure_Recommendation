@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Preview a leaf photo and explore the research behind Leaf Lab." />
+    <meta name="theme-color" content="#F5F8F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101A15" media="(prefers-color-scheme: dark)" />
+    <title>Leaf Lab</title>
+    <script>
+      try {
+        const preference = localStorage.getItem('leaf-lab-theme');
+        if (preference === 'light' || preference === 'dark') {
+          document.documentElement.dataset.theme = preference;
+        }
+      } catch {
+        // The operating system theme still works when local storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>
