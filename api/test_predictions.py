@@ -73,17 +73,19 @@ def test_results_preserve_class_identity_and_crop_is_optional(client):
         "reason": None,
         "leaf_class": {"id": "class-42", "label": "Tomato Early Blight"},
         "crop": {"id": "tomato", "label": "Tomato"},
-        "guide_id": None,
+        "guide_id": "tomato-early-blight",
     }
     response = post_photo(client, make_photo(color="green"), crop="tomato")
     assert response.status_code == 200
     assert response.headers["cache-control"] == "no-store"
     assert response.json()["status"] == "healthy"
+    assert response.json()["guide_id"] is None
 
     different_crop = post_photo(client, crop="potato").json()
     assert different_crop["status"] == "uncertain"
     assert different_crop["reason"] == "crop_mismatch"
     assert different_crop["leaf_class"] is None and different_crop["crop"] is None
+    assert different_crop["guide_id"] is None
     assert_error(post_photo(client, crop="guardrail"), 400, "invalid_crop")
 
 
@@ -168,3 +170,17 @@ def test_pinned_interpreter_is_thread_safe():
     assert len({item.model_class.id for item in sequential}) > 1
     with ThreadPoolExecutor(max_workers=4) as pool:
         assert list(pool.map(model.candidate, images * 2)) == sequential * 2
+
+
+def test_missing_catalog_keeps_local_predictions_available(monkeypatch):
+    def unavailable():
+        raise FileNotFoundError
+
+    monkeypatch.setenv("LEAF_LAB_LOCAL_INFERENCE", "1")
+    monkeypatch.setattr(service, "LeafModel", LocalModel)
+    monkeypatch.setattr(service, "load_catalog", unavailable)
+    with TestClient(service.create_app(), client=("127.0.0.1", 50001)) as client:
+        assert client.get("/readyz").status_code == 200
+        prediction = post_photo(client).json()
+        assert prediction["status"] == "likely"
+        assert prediction["guide_id"] is None

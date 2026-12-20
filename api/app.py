@@ -10,6 +10,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from .catalog import load_catalog
 from .model import CROPS, Candidate, LeafModel
 from .uploads import PhotoError, prepare_pixels, read_upload
 
@@ -34,7 +35,9 @@ class Prediction(BaseModel):
     guide_id: str | None = None
 
 
-def _result(candidate: Candidate, model_version: str, crop_id: str | None) -> Prediction:
+def _result(
+    candidate: Candidate, model_version: str, crop_id: str | None, guide_id: str | None = None,
+) -> Prediction:
     match = candidate.model_class
     if crop_id and crop_id != match.crop_id:
         return Prediction(status="uncertain", model_version=model_version, reason="crop_mismatch")
@@ -45,6 +48,7 @@ def _result(candidate: Candidate, model_version: str, crop_id: str | None) -> Pr
         model_version=model_version,
         leaf_class=Finding(id=match.id, label=match.label),
         crop=Finding(id=match.crop_id, label=CROPS[match.crop_id]),
+        guide_id=guide_id,
     )
 
 
@@ -63,18 +67,24 @@ def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.model = None
+        app.state.catalog = None
         app.state.active_analyses = 0
         if os.environ.get("LEAF_LAB_LOCAL_INFERENCE") == "1":
             try:
                 app.state.model = await run_in_threadpool(LeafModel)
             except Exception as error:
                 LOGGER.error("Could not load the pinned model (%s)", type(error).__name__)
+            try:
+                app.state.catalog = await run_in_threadpool(load_catalog)
+            except (OSError, ValueError) as error:
+                LOGGER.error("Could not load the guide catalog (%s)", type(error).__name__)
         try:
             yield
         finally:
             app.state.model = None
+            app.state.catalog = None
 
-    app = FastAPI(title="Leaf Lab API", version="0.3.0", lifespan=lifespan)
+    app = FastAPI(title="Leaf Lab API", version="0.4.0", lifespan=lifespan)
 
     @app.get("/healthz")
     async def health():
@@ -90,6 +100,7 @@ def create_app() -> FastAPI:
     async def analyze(request: Request):
         state = request.app.state
         model = state.model
+        catalog = state.catalog
         if model is None or not _local_client(request):
             return _error(503, "service_unavailable", "Analysis is temporarily unavailable. Try the sample.")
 
@@ -103,7 +114,8 @@ def create_app() -> FastAPI:
                 return _error(400, "invalid_crop", "Choose a crop from the list.")
             pixels = await run_in_threadpool(prepare_pixels, contents, mime_type, model.size)
             candidate = await run_in_threadpool(model.candidate, pixels)
-            prediction = _result(candidate, model.version, crop)
+            guide_id = catalog.guide_id_for(candidate.model_class.id, allow_preview=True) if catalog else None
+            prediction = _result(candidate, model.version, crop, guide_id)
             return JSONResponse(content=prediction.model_dump(), headers=NO_STORE)
         except PhotoError as error:
             return _error(error.status, error.code, str(error))

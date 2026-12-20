@@ -1,4 +1,4 @@
-# Leaf Lab · v0.3 prediction workflow
+# Leaf Lab · Local prediction workflow
 
 D-01, T-01, F-01, F-02, and F-03 connect the responsive shell to a loopback-only FastAPI
 preview. The app uses the original 51-class TFLite artifact. The dataset, notebooks, class order,
@@ -7,7 +7,23 @@ and stored artifacts remain at their baselines.
 ## Run the workflow locally
 
 Use Node.js 22.12 or newer and Python 3.12 with [uv](https://docs.astral.sh/uv/getting-started/installation/).
-From the repository root in PowerShell, start the API.
+If Windows does not recognize `uv`, install it from Command Prompt and then open a new terminal.
+
+```cmd
+winget install --id astral-sh.uv --exact
+```
+
+From the repository root in Command Prompt, start the API. UV can install and manage Python
+3.12 even when the Windows `py` launcher has no matching runtime.
+
+```cmd
+uv python install 3.12
+uv sync --locked --project api --python 3.12
+set "LEAF_LAB_LOCAL_INFERENCE=1"
+uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000
+```
+
+In PowerShell, the equivalent commands are below.
 
 ```powershell
 uv sync --locked --project api
@@ -33,6 +49,13 @@ Open [http://localhost:5173/detect](http://localhost:5173/detect). On macOS or L
 ```powershell
 curl.exe -F "image=@leaf.jpg;type=image/jpeg" -F "crop_id=tomato" http://127.0.0.1:8000/api/v1/predictions
 ```
+
+## Matching guides in v0.4
+
+An eligible local likely match includes the stable guide slug when a preview exists for that class.
+The web app checks the class ID before showing the guide link. Uncertain and unsupported matches
+fall back to the library index. Review status, sources, and reference photo credits live in the
+[shared catalog](../web/catalog-v0.4.json).
 
 ## Check your class folders privately
 
@@ -72,5 +95,4 @@ npm test
 ```
 
 Q-01 serving accuracy, full independent label coverage, and rejection calibration are still
-open. Reviewed care content and matching guides follow in v0.4. Staging and production remain
-later SRS milestones.
+open. Staging and production remain later SRS milestones.
