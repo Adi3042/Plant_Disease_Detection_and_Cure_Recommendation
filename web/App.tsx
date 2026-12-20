@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, Monitor, Moon, Sprout, Sun, X } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { SectionLink } from './SectionLink'
 import { About, Contact, Faq, Home, Privacy, Research } from './Pages'
 import { DiseaseLibrary } from './DiseaseLibrary'
-import { classesBySlug, cropsById } from './catalog'
+import { classesBySlug } from './catalog'
 
 const primaryLinks = [
   { to: '#detect', label: 'Detect' },
@@ -133,36 +133,18 @@ function Footer() {
   )
 }
 
-function legacyLocation(pathname: string, search: string) {
-  const path = pathname.replace(/\/+$/, '') || '/'
-  const section = path.slice(1)
-  const slug = path.match(/^\/disease-library\/([^/]+)$/)?.[1]
-  const params = new URLSearchParams(search)
-  if (slug && cropsById.has(slug)) params.set('crop', slug)
-  if (slug && classesBySlug.has(slug)) params.set('entry', slug)
-  const hash = slug ? '#disease-library'
-    : path === '/support' ? '#contact'
-    : [...primaryLinks, ...secondaryLinks].find(({ to }) => to === '#' + section)?.to ?? '#top'
-  return { pathname: '/', search: params.toString(), hash }
-}
-
 export function App() {
-  const { pathname, search, hash } = useLocation()
-  const navigate = useNavigate()
+  const { search, hash } = useLocation()
   const lastSection = useRef('')
 
   useEffect(() => {
-    if (pathname !== '/') {
-      void navigate(legacyLocation(pathname, search), { replace: true })
-      return
-    }
     if (lastSection.current === hash) return
     lastSection.current = hash
     if (!hash || classesBySlug.has(new URLSearchParams(search).get('entry') ?? '')) return
     const target = document.getElementById(hash.slice(1))
     target?.focus({ preventScroll: true })
     target?.scrollIntoView({ block: 'start' })
-  }, [hash, navigate, pathname, search])
+  }, [hash, search])
 
   return (
     <>
