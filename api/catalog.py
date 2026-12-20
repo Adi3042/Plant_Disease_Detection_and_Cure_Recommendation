@@ -34,17 +34,6 @@ class Crop(CatalogRecord):
     aliases: list[Text]
 
 
-class ClassEntry(CatalogRecord):
-    id: Slug
-    index: int = Field(ge=0)
-    original_label: Text
-    slug: Slug
-    label: Text
-    crop_id: Slug
-    kind: Literal["healthy", "disease", "under_review"]
-    aliases: list[Text]
-
-
 class Source(CatalogRecord):
     title: Text
     publisher: Text
@@ -60,6 +49,18 @@ class Photo(CatalogRecord):
     license: Text
     license_url: SourceUrl
     changes: Text
+
+
+class ClassEntry(CatalogRecord):
+    id: Slug
+    index: int = Field(ge=0)
+    original_label: Text
+    slug: Slug
+    label: Text
+    crop_id: Slug
+    kind: Literal["healthy", "disease", "under_review"]
+    aliases: list[Text]
+    reference_photo: Photo | None = None
 
 
 class Review(CatalogRecord):

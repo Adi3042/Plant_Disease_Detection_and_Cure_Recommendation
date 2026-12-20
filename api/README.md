@@ -20,7 +20,7 @@ From the repository root in Command Prompt, start the API. UV can install and ma
 uv python install 3.12
 uv sync --locked --project api --python 3.12
 set "LEAF_LAB_LOCAL_INFERENCE=1"
-uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000
+uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 In PowerShell, the equivalent commands are below.
@@ -28,10 +28,10 @@ In PowerShell, the equivalent commands are below.
 ```powershell
 uv sync --locked --project api
 $env:LEAF_LAB_LOCAL_INFERENCE = "1"
-uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000
+uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-On macOS or Linux, start it with `LEAF_LAB_LOCAL_INFERENCE=1 uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000`.
+On macOS or Linux, start it with `LEAF_LAB_LOCAL_INFERENCE=1 uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000 --no-access-log`.
 In a second terminal, start the frontend from the repository root.
 
 ```powershell
@@ -43,12 +43,10 @@ npm.cmd run dev
 Open [http://localhost:5173/detect](http://localhost:5173/detect). On macOS or Linux use
 `npm` for the two frontend commands. The illustrated sample works with the frontend alone.
 
-`GET /healthz` reports process health. `GET /readyz` confirms the opt-in model is loaded and usable.
-`POST /api/v1/predictions` accepts one multipart `image` and an optional `crop_id`. For example:
-
-```powershell
-curl.exe -F "image=@leaf.jpg;type=image/jpeg" -F "crop_id=tomato" http://127.0.0.1:8000/api/v1/predictions
-```
+`GET /healthz` reports process health. `GET /readyz` confirms the opt-in model is loaded and account verification is configured.
+The Detect page sends one multipart `image` and an optional `crop_id` to
+`POST /api/v1/predictions` after sign-in. Follow the account configuration below before trying
+a real photo.
 
 ## Matching guides in v0.4
 
@@ -96,3 +94,36 @@ npm test
 
 Q-01 serving accuracy, full independent label coverage, and rejection calibration are still
 open. Staging and production remain later SRS milestones.
+
+## Configure Leaf Lab accounts
+
+Use a dedicated MongoDB database. For local development in Windows Command Prompt, set the
+following variables before launching the API. Put actual secrets in your private environment.
+
+```cmd
+set "LEAF_LAB_MONGO_URI=mongodb://127.0.0.1:27017"
+set "LEAF_LAB_MONGO_DATABASE=leaf_lab_redesign"
+set "LEAF_LAB_WEB_ORIGIN=http://localhost:5173"
+set "LEAF_LAB_LOCAL_INFERENCE=1"
+uv sync --locked --project api --python 3.12
+uv run --locked --project api uvicorn api.app:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Use your MongoDB connection string in place of the example if you use Atlas. The account service
+creates unique email and Google identity indexes and TTL indexes for sessions and throttling.
+
+For Google sign-in, create a Web application OAuth client in Google Cloud. Register the exact
+redirect URL `http://localhost:5173/api/v1/account/google/callback`. Set
+`LEAF_LAB_GOOGLE_CLIENT_ID`, `LEAF_LAB_GOOGLE_CLIENT_SECRET`, and
+`LEAF_LAB_OAUTH_SESSION_SECRET` in the API environment, then restart. Use a fresh random value for
+the OAuth session secret. Google-only accounts can set a local password using email recovery before
+requesting account deletion. Existing email accounts must independently verify the email before
+Google sign-in can link to them.
+
+Set `LEAF_LAB_SMTP_HOST`, `LEAF_LAB_SMTP_FROM`, and where needed `LEAF_LAB_SMTP_PORT`,
+`LEAF_LAB_SMTP_USERNAME`, and `LEAF_LAB_SMTP_PASSWORD` for confirmation and recovery mail.
+The mail transport requires STARTTLS. In local tests, configure your own email sandbox if desired.
+
+The browser uses an HttpOnly session cookie. Mutating requests must come from the configured
+web origin. FastAPI verifies account sessions before reading an upload. The sample and library
+still work when the account service is unavailable. The model remains opt-in and loopback-only.

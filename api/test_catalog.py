@@ -16,6 +16,7 @@ def test_catalog_resolves_only_verified_links_and_assets():
     assert catalog.guide_id_for("class-42", allow_preview=True) == "tomato-early-blight"
     assert catalog.guide_id_for("class-43", allow_preview=True) is None
     assets = {photo.asset for guide in catalog.guides for photo in guide.photos}
+    assets.update(entry.reference_photo.asset for entry in catalog.classes if entry.reference_photo)
     assert assets == {path.name for path in CATALOG_PATH.parent.glob("guide-*.webp")}
     for asset in assets:
         with Image.open(CATALOG_PATH.with_name(asset)) as image:
