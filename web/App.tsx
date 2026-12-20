@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, ViewTransition } from 'react'
 import { ChevronDown, Menu, Monitor, Moon, Sprout, Sun, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { About, Detect, Faq, Home, NotFound, Privacy, Research, Support } from './Pages'
+import { About, Contact, Detect, Faq, Home, NotFound, Privacy, Research, Support } from './Pages'
 import { DiseaseLibrary, LibraryEntry } from './DiseaseLibrary'
 import { libraryTitle } from './catalog'
+import { AccountLink, AuthCallback, PasswordPage, ProfilePage, SignInPage } from './AccountPages'
 
 const primaryLinks = [
   { to: '/detect', label: 'Detect' },
@@ -15,6 +16,7 @@ const secondaryLinks = [
   { to: '/about', label: 'About' },
   { to: '/faq', label: 'FAQ' },
   { to: '/support', label: 'Support' },
+  { to: '/contact', label: 'Contact Us' },
   { to: '/privacy', label: 'Privacy' },
 ]
 
@@ -101,6 +103,7 @@ function Header() {
         </nav>
         <div className="header-actions">
           <ThemeSelect />
+          <AccountLink />
           <button
             className="icon-button menu-button"
             ref={menuButton}
@@ -137,7 +140,11 @@ export function App() {
   const previousPath = useRef(pathname)
 
   useEffect(() => {
-    const links = [...primaryLinks, ...secondaryLinks]
+    const links = [...primaryLinks, ...secondaryLinks,
+      { to: '/profile', label: 'Profile' }, { to: '/sign-in', label: 'Sign in' },
+      { to: '/sign-up', label: 'Create an account' }, { to: '/reset-password', label: 'Your password' },
+      { to: '/auth/callback', label: 'Account confirmation' },
+    ]
     const path = pathname.replace(/\/+$/, '') || '/'
     const librarySlug = path.match(/^\/disease-library\/([^/]+)$/)?.[1]
     const label = librarySlug ? libraryTitle(librarySlug) : links.find(({ to }) => path === to)?.label
@@ -165,6 +172,12 @@ export function App() {
               <Route path="/about" element={<About />} />
               <Route path="/faq" element={<Faq />} />
               <Route path="/support" element={<Support />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/sign-in" element={<SignInPage />} />
+              <Route path="/sign-up" element={<SignInPage signup />} />
+              <Route path="/reset-password" element={<PasswordPage />} />
+              <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

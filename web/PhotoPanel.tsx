@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent } from 'react'
 import {
   AlertCircle, ArrowRight, Camera, CircleCheck, FlaskConical, ImagePlus, Leaf, LoaderCircle,
@@ -6,6 +6,8 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { verifiedResultGuide } from './catalog'
+import { Credentials } from './AccountPages'
+import { useAccount } from './auth'
 import { clearGlow, positionGlow } from './motion'
 import exampleImage from './leaf-example.webp'
 import { cropOptions, requestPrediction, samplePrediction } from './prediction'
@@ -67,7 +69,16 @@ function PredictionCard({ result, sample }: { result: Prediction; sample: boolea
   )
 }
 
-export function PhotoPicker({ full = false }: { full?: boolean }) {
+export function PhotoPicker({ full = false, onScannedPhoto }: {
+  full?: boolean
+  onScannedPhoto?: (url: string | undefined) => void
+}) {
+  const { account, loading } = useAccount()
+  const accountId = account?.id
+  const lastAccount = useRef(accountId)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const dialogClose = useRef<HTMLButtonElement>(null)
+  const [pendingSignIn, setPendingSignIn] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const camera = useRef<HTMLInputElement>(null)
   const chooseButton = useRef<HTMLButtonElement>(null)
@@ -97,6 +108,7 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
     inFlight.current?.abort()
     inFlight.current = null
     setAnalysis({ stage: 'idle' })
+    onScannedPhoto?.(undefined)
   }
 
   function select(photo: SelectedPhoto) {
@@ -105,6 +117,7 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
     setReady(false)
     setMessage('Opening your photo.')
     setPreview(photo)
+    setPendingSignIn(photo.kind === 'file' && !accountId)
   }
 
   function choose(files: FileList | null) {
@@ -139,6 +152,7 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
   function remove() {
     resetAnalysis()
     setPreview(null)
+    setPendingSignIn(false)
     setReady(false)
     setError('')
     setMessage('Photo removed.')
@@ -154,6 +168,10 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
       return
     }
 
+    if (!accountId) {
+      setPendingSignIn(true)
+      return
+    }
     const request = new AbortController()
     inFlight.current = request
     setAnalysis({ stage: 'processing' })
@@ -166,9 +184,34 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
       setMessage('')
       return
     }
+    onScannedPhoto?.(preview.url)
     setAnalysis({ stage: 'result', prediction: outcome.prediction })
     setMessage(outcome.prediction.status === 'uncertain' ? 'Analysis complete. The result is uncertain.' : 'Analysis complete.')
   }
+
+  const resumeAnalysis = useEffectEvent(() => {
+    setPendingSignIn(false)
+    dialog.current?.close()
+    void analyze()
+  })
+  const clearPreviousAccount = useEffectEvent(() => {
+    if (lastAccount.current && lastAccount.current !== accountId) remove()
+    lastAccount.current = accountId
+  })
+
+  useEffect(() => {
+    clearPreviousAccount()
+  }, [accountId])
+
+  useEffect(() => {
+    if (!pendingSignIn || !ready || loading) return
+    if (accountId) {
+      resumeAnalysis()
+    } else if (dialog.current && !dialog.current.open) {
+      dialog.current.showModal()
+      dialogClose.current?.focus()
+    }
+  }, [pendingSignIn, ready, loading, accountId])
 
   const displayedError = error || (analysis.stage === 'error' ? analysis.message : '')
 
@@ -205,6 +248,7 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
                 onError={() => {
                   resetAnalysis()
                   setPreview(null)
+                  setPendingSignIn(false)
                   setReady(false)
                   setMessage('')
                   setError('We couldn’t open this photo. Try another JPEG, PNG, or WebP.')
@@ -262,7 +306,17 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
         {displayedError && <p className="photo-feedback error-feedback" role="alert">
           <AlertCircle size={16} aria-hidden="true" /> {displayedError}
         </p>}
-        <p className="picker-note"><LockKeyhole size={14} aria-hidden="true" /> The preview stays in your browser until you analyze it.</p>
+        <p className="picker-note"><LockKeyhole size={14} aria-hidden="true" /> The preview stays in your browser until analysis starts.</p>
+        <dialog ref={dialog} className="example-dialog sign-in-dialog" aria-labelledby="scan-sign-in-title"
+          onClose={() => { setPendingSignIn(false); chooseButton.current?.focus() }}>
+          <div className="dialog-heading">
+            <h2 id="scan-sign-in-title">Sign in to get insights</h2>
+            <button ref={dialogClose} className="icon-button" type="button" aria-label="Close sign-in"
+              onClick={() => dialog.current?.close()}><X size={21} aria-hidden="true" /></button>
+          </div>
+          <p>Sign in and Leaf Lab will analyze your selected photo automatically.</p>
+          {pendingSignIn && <Credentials inDialog />}
+        </dialog>
       </section>
       {analysis.stage === 'result' ? (
         <PredictionCard result={analysis.prediction} sample={sample} />
@@ -278,7 +332,8 @@ export function PhotoPicker({ full = false }: { full?: boolean }) {
   )
 }
 
-export function PhotoExample() {
+export function PhotoExample({ scannedPhoto }: { scannedPhoto?: string }) {
+  const source = scannedPhoto ?? exampleImage
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const close = useRef<HTMLButtonElement>(null)
@@ -290,25 +345,26 @@ export function PhotoExample() {
 
   return (
     <>
-      <figure className="leaf-figure">
-        <img src={exampleImage} alt="Green leaf with clear branching veins, centered against a dark background" fetchPriority="high" width="992" height="1240" />
-        <span className="frame-guide" aria-hidden="true"><i /><i /><i /><i /></span>
+      <figure className="leaf-figure" data-scanned={!!scannedPhoto}>
+        <img src={source} alt={scannedPhoto ? 'Your analyzed leaf photo' : 'Green leaf with clear branching veins, centered against a dark background'}
+          fetchPriority={scannedPhoto ? 'auto' : 'high'} width="992" height="1240" />
+        {!scannedPhoto && <span className="frame-guide" aria-hidden="true"><i /><i /><i /><i /></span>}
         <figcaption>
-          <span><ScanLine size={17} aria-hidden="true" /> Framing example</span>
-          <button ref={opener} className="icon-button zoom-button" type="button" onClick={openExample} aria-label="Enlarge example photo">
+          <span><ScanLine size={17} aria-hidden="true" /> {scannedPhoto ? 'Analyzed photo' : 'Framing example'}</span>
+          <button ref={opener} className="icon-button zoom-button" type="button" onClick={openExample} aria-label={scannedPhoto ? 'Enlarge analyzed photo' : 'Enlarge example photo'}>
             <Maximize2 size={18} aria-hidden="true" />
           </button>
         </figcaption>
       </figure>
       <dialog ref={dialog} className="example-dialog" aria-labelledby="example-title" onClose={() => opener.current?.focus()}>
         <div className="dialog-heading">
-          <h2 id="example-title">Framing example</h2>
-          <button ref={close} className="icon-button" type="button" onClick={() => dialog.current?.close()} aria-label="Close example">
+          <h2 id="example-title">{scannedPhoto ? 'Analyzed photo' : 'Framing example'}</h2>
+          <button ref={close} className="icon-button" type="button" onClick={() => dialog.current?.close()} aria-label={scannedPhoto ? 'Close analyzed photo' : 'Close example'}>
             <X size={21} aria-hidden="true" />
           </button>
         </div>
-        <img src={exampleImage} alt="A single green leaf fills the frame and its veins are clearly visible" />
-        <p>Center one leaf and keep its surface in focus. This generated image illustrates framing.</p>
+        <img src={source} alt={scannedPhoto ? 'Your analyzed leaf photo' : 'A single green leaf fills the frame and its veins are clearly visible'} />
+        {!scannedPhoto && <p>Center one leaf and keep its surface in focus. This generated image illustrates framing.</p>}
       </dialog>
     </>
   )

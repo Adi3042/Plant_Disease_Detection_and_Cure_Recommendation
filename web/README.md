@@ -24,7 +24,7 @@ Open [the disease library](http://localhost:5173/disease-library) in the develop
 The 51 entries and their stable IDs are pinned to the shipped model. Search accepts crop names,
 condition names, and aliases recorded in the [shared catalog](catalog-v0.4.json).
 
-The development server shows four labeled care guide previews with licensed Wikimedia Commons
+The development server shows seven labeled care guide previews with licensed Wikimedia Commons
 photos. Each record includes the source region and check date, plus image provenance, credit,
 and license. A standard build excludes draft care text and its photos. For a private built preview,
 set `VITE_LEAF_LAB_GUIDE_PREVIEW=1` before building. Use that setting only for review builds.
@@ -57,3 +57,20 @@ and reflow and accessibility in both themes.
 
 Manual screen-reader, actual mobile camera, cross-browser, and browser-zoom tests remain in
 the release matrix.
+
+## Accounts and Contact Us
+
+The sample and library work without an account. The Vite server proxies account and scan requests
+to FastAPI. Follow [API configuration](../api/README.md#configure-leaf-lab-accounts) to connect
+a dedicated MongoDB database, Google sign-in, and confirmation and reset emails. Open the app
+at the exact origin configured for the API. No provider credentials belong in the web project.
+
+A guest can select a photo before signing in. The photo stays in memory in its original tab.
+After sign-in, the app submits it once. The analyzed image temporarily replaces the Home
+framing example. Removing or replacing the photo or leaving the page clears it.
+
+Contact Us uses the public project issue tracker and the account-help pages. The library
+credits 31 PlantVillage reference pictures separately from the care guides. The images come from
+the author-maintained archive and use CC BY-SA 3.0. The three new crop guides are source-checked
+previews pending agronomic approval. The PlantVillage archive is used for references only.
+[Dataset and original license statement](https://arxiv.org/abs/1511.08060)

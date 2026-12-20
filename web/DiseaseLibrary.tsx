@@ -162,18 +162,18 @@ export function DiseaseLibrary({ crop }: { crop?: Crop }) {
   )
 }
 
-function Gallery({ guide }: { guide: Guide }) {
+function Gallery({ photos }: { photos: GuidePhoto[] }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const [selected, setSelected] = useState<GuidePhoto | null>(null)
-  if (!guide.photos.length) {
-    return <aside className="info-panel"><p>A reference photo is unavailable. Use the symptom descriptions below.</p></aside>
+  if (!photos.length) {
+    return <aside className="info-panel"><p>A reference photo is unavailable. Compare using the symptom descriptions.</p></aside>
   }
 
   return (
     <section className="guide-gallery" aria-label="Reference photo gallery">
-      {guide.photos.map((photo, index) => (
+      {photos.map((photo, index) => (
         <figure className="gallery-item" key={photo.asset}>
           <button type="button" className="gallery-image" aria-label={'Enlarge photo ' + (index + 1)} onClick={(event) => {
             trigger.current = event.currentTarget
@@ -207,7 +207,7 @@ function Gallery({ guide }: { guide: Guide }) {
   )
 }
 
-function GuideContent({ guide }: { guide: Guide }) {
+function GuideContent({ guide, reference }: { guide: Guide; reference?: GuidePhoto }) {
   const sections = [
     { title: 'Symptoms', items: guide.symptoms },
     { title: 'Prevention', items: guide.prevention },
@@ -228,7 +228,7 @@ function GuideContent({ guide }: { guide: Guide }) {
             <p>{guide.seek_help}</p>
           </section>
         </div>
-        <Gallery guide={guide} />
+        <Gallery photos={guide.photos.length ? guide.photos : reference ? [reference] : []} />
       </div>
       <section className="guide-sources" aria-labelledby="guide-sources">
         <h2 id="guide-sources">Sources</h2>
@@ -276,16 +276,19 @@ export function LibraryEntry() {
           Guide preview. Sources and image credits are checked. Agronomic approval is pending.
         </p>
       )}
-      {guide ? <GuideContent guide={guide} /> : (
-        <section className="info-panel">
-          <h2>Reviewed guide pending</h2>
-          <p>{entry.kind === 'healthy'
-            ? 'A healthy label describes the photo match. Keep monitoring for changes.'
-            : 'Explore the crop’s other entries or ask a local plant adviser about the symptoms.'}</p>
-          <Link className="text-link" to={libraryPath + '/' + entry.crop_id}>
-            Browse {cropName} <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </section>
+      {guide ? <GuideContent guide={guide} reference={entry.reference_photo} /> : (
+        <div className="guide-body">
+          <section className="info-panel">
+            <h2>Reviewed guide pending</h2>
+            <p>{entry.kind === 'healthy'
+              ? 'A healthy label describes the photo match. Keep monitoring for changes.'
+              : 'Explore the crop’s other entries or ask a local plant adviser about the symptoms.'}</p>
+            <Link className="text-link" to={libraryPath + '/' + entry.crop_id}>
+              Browse {cropName} <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </section>
+          {entry.reference_photo && <Gallery photos={[entry.reference_photo]} />}
+        </div>
       )}
     </article>
   )

@@ -3,7 +3,7 @@ import { catalogData, imageUrls } from 'virtual:leaf-library'
 export type Crop = { id: string; label: string; aliases: string[] }
 export type ClassEntry = {
   id: string; index: number; original_label: string; slug: string; label: string; crop_id: string
-  kind: 'healthy' | 'disease' | 'under_review'; aliases: string[]
+  kind: 'healthy' | 'disease' | 'under_review'; aliases: string[]; reference_photo?: GuidePhoto
 }
 export type GuidePhoto = {
   asset: string; alt: string; credit: string; title: string; source_url: string

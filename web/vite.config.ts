@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import catalog from './catalog-v0.4.json' with { type: 'json' }
-import type { Guide } from './catalog'
+import type { ClassEntry, Guide } from './catalog'
 
 const proxy = { '/api': 'http://127.0.0.1:8000' }
 const libraryModule = 'virtual:leaf-library'
@@ -25,7 +25,12 @@ export default defineConfig(({ command, mode }) => {
             return publication === 'published' && !!review.agronomic_reviewer?.trim()
               && !!review.agronomic_approval_on && review.agronomic_approval_on >= review.source_checked_on
           })
-          const assets = [...new Set(guides.flatMap((guide) => guide.photos.map((photo) => photo.asset)))]
+          const referenceAssets = (catalog.classes as ClassEntry[])
+            .flatMap((entry) => entry.reference_photo ? [entry.reference_photo.asset] : [])
+          const assets = [...new Set([
+            ...referenceAssets,
+            ...guides.flatMap((guide) => guide.photos.map((photo) => photo.asset)),
+          ])]
           const imports = assets.map((asset, i) => 'import image' + i + ' from ' + JSON.stringify('/' + asset + '?url'))
           const entries = assets.map((asset, i) => JSON.stringify(asset) + ': image' + i)
           return [

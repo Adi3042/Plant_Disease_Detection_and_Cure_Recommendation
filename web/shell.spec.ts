@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { signInFixture } from './account-test-fixture'
 
 test('all main pages and crop links work on direct entry', async ({ page }) => {
   const pages = [
@@ -86,6 +87,7 @@ test('example dialog traps focus and Escape returns focus to the enlarger', asyn
 })
 
 test('preview stays local and supports invalid, dropped, replaced, and removed photos', async ({ page }) => {
+  await signInFixture(page)
   await page.goto('/detect')
   const writes: string[] = []
   page.on('request', (request) => {

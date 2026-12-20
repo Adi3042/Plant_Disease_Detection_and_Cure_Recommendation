@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.4.0",
+  "version": "0.6.0",
   "crops": [
     {
       "id": "apple",
@@ -94,7 +94,17 @@
       "label": "Apple black rot",
       "crop_id": "apple",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-apple-black-rot.webp",
+        "alt": "PlantVillage reference photo for Apple black rot.",
+        "title": "Apple — Black rot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Apple___Black_rot/7f11ba2d-0894-4240-9d41-b0e131d8e711___JR_FrgE.S%202731.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-01",
@@ -114,7 +124,17 @@
       "label": "Healthy blueberry",
       "crop_id": "blueberry",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-blueberry.webp",
+        "alt": "PlantVillage reference photo for Healthy blueberry.",
+        "title": "Blueberry — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Blueberry___healthy/83c4fb58-0c0b-4577-9378-864c686a5ab8___RS_HL%205322.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-03",
@@ -134,7 +154,17 @@
       "label": "Healthy cherry",
       "crop_id": "cherry",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-cherry.webp",
+        "alt": "PlantVillage reference photo for Healthy cherry.",
+        "title": "Cherry (including sour) — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Cherry_%28including_sour%29___healthy/8352e65f-aecd-4b9d-881c-85f71f702e59___JR_HL%209460.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-05",
@@ -144,7 +174,17 @@
       "label": "Cherry powdery mildew",
       "crop_id": "cherry",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-cherry-powdery-mildew.webp",
+        "alt": "PlantVillage reference photo for Cherry powdery mildew.",
+        "title": "Cherry (including sour) — Powdery mildew",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Cherry_%28including_sour%29___Powdery_mildew/81b931e2-acf0-4516-8ab4-e1173411dc60___FREC_Pwd.M%204725.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-06",
@@ -157,7 +197,17 @@
       "aliases": [
         "Cercospora leaf spot",
         "grey leaf spot"
-      ]
+      ],
+      "reference_photo": {
+        "asset": "guide-reference-corn-gray-leaf-spot.webp",
+        "alt": "PlantVillage reference photo for Corn gray leaf spot.",
+        "title": "Corn (maize) — Cercospora leaf spot Gray leaf spot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Corn_%28maize%29___Cercospora_leaf_spot%20Gray_leaf_spot/88423d75-8546-414c-a037-3292a5194695___RS_GLSp%209298.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-07",
@@ -167,7 +217,17 @@
       "label": "Healthy corn",
       "crop_id": "corn",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-corn.webp",
+        "alt": "PlantVillage reference photo for Healthy corn.",
+        "title": "Corn (maize) — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Corn_%28maize%29___healthy/8254e846-2b6a-47bd-87a0-23a1b435eb20___R.S_HL%200599.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-08",
@@ -190,7 +250,17 @@
       "label": "Corn rust",
       "crop_id": "corn",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-corn-rust.webp",
+        "alt": "PlantVillage reference photo for Corn rust.",
+        "title": "Corn (maize) — Common rust ",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Corn_%28maize%29___Common_rust_/RS_Rust%202167.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-10",
@@ -200,7 +270,17 @@
       "label": "Grape black measles",
       "crop_id": "grape",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-grape-black-measles.webp",
+        "alt": "PlantVillage reference photo for Grape black measles.",
+        "title": "Grape — Esca (Black Measles)",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___Esca_%28Black_Measles%29/7fbf9f73-32a7-4f60-b22f-284f6a96c176___FAM_B.Msls%200950.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-11",
@@ -210,7 +290,17 @@
       "label": "Grape black rot",
       "crop_id": "grape",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-grape-black-rot.webp",
+        "alt": "PlantVillage reference photo for Grape black rot.",
+        "title": "Grape — Black rot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___Black_rot/83583a39-fa21-4c4c-af8e-df675210eb91___FAM_B.Rot%203560.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-12",
@@ -220,7 +310,17 @@
       "label": "Healthy grape",
       "crop_id": "grape",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-grape.webp",
+        "alt": "PlantVillage reference photo for Healthy grape.",
+        "title": "Grape — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___healthy/7dcbe0fa-4dc1-4234-97d4-9c19391fbe21___Mt.N.V_HL%209114.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-13",
@@ -230,7 +330,17 @@
       "label": "Grape leaf blight",
       "crop_id": "grape",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-grape-leaf-blight.webp",
+        "alt": "PlantVillage reference photo for Grape leaf blight.",
+        "title": "Grape — Leaf blight (Isariopsis Leaf Spot)",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Grape___Leaf_blight_%28Isariopsis_Leaf_Spot%29/7d21b437-76e2-4817-a4fb-f0c7f6cdda12___FAM_L.Blight%204683.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-14",
@@ -242,7 +352,17 @@
       "kind": "healthy",
       "aliases": [
         "Apple healthy"
-      ]
+      ],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-apple.webp",
+        "alt": "PlantVillage reference photo for Healthy apple.",
+        "title": "Apple — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Apple___healthy/7bf0ddc7-fa85-442b-859b-486b087a4641___RS_HL%205837.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-15",
@@ -295,7 +415,17 @@
       "aliases": [
         "Huanglongbing",
         "citrus greening"
-      ]
+      ],
+      "reference_photo": {
+        "asset": "guide-reference-orange-huanglongbing.webp",
+        "alt": "PlantVillage reference photo for Orange huanglongbing.",
+        "title": "Orange — Haunglongbing (Citrus greening)",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Orange___Haunglongbing_%28Citrus_greening%29/7ed4ab40-6d16-4524-bced-de909fb8f271___UF.Citrus_HLB_Lab%209909.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-20",
@@ -305,7 +435,17 @@
       "label": "Peach bacterial spot",
       "crop_id": "peach",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-peach-bacterial-spot.webp",
+        "alt": "PlantVillage reference photo for Peach bacterial spot.",
+        "title": "Peach — Bacterial spot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Peach___Bacterial_spot/83b4d03f-69bd-432a-80d8-066bf664a4d3___Rut._Bact.S%203387.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-21",
@@ -315,7 +455,17 @@
       "label": "Healthy peach",
       "crop_id": "peach",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-peach.webp",
+        "alt": "PlantVillage reference photo for Healthy peach.",
+        "title": "Peach — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Peach___healthy/7cfd0ac5-2c8a-4a59-ab0f-822e77d96060___Rutg._HL%203632.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-22",
@@ -325,7 +475,17 @@
       "label": "Bell pepper bacterial spot",
       "crop_id": "pepper",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-bell-pepper-bacterial-spot.webp",
+        "alt": "PlantVillage reference photo for Bell pepper bacterial spot.",
+        "title": "Pepper, bell — Bacterial spot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Pepper%2C_bell___Bacterial_spot/7b3f55a2-eeeb-4a88-98dd-f065ea4a777f___JR_B.Spot%203212.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-23",
@@ -335,7 +495,17 @@
       "label": "Healthy bell pepper",
       "crop_id": "pepper",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-bell-pepper.webp",
+        "alt": "PlantVillage reference photo for Healthy bell pepper.",
+        "title": "Pepper, bell — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Pepper%2C_bell___healthy/858475a8-dc6d-432d-862a-1a982f482c8e___JR_HL%205912.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-24",
@@ -345,7 +515,17 @@
       "label": "Potato early blight",
       "crop_id": "potato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-potato-early-blight.webp",
+        "alt": "PlantVillage reference photo for Potato early blight.",
+        "title": "Potato — Early blight",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Potato___Early_blight/8493b49f-1b73-4d5c-b6f9-ae9a41091643___RS_Early.B%206720.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-25",
@@ -355,7 +535,17 @@
       "label": "Healthy potato",
       "crop_id": "potato",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-potato.webp",
+        "alt": "PlantVillage reference photo for Healthy potato.",
+        "title": "Potato — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Potato___healthy/799b10e8-ba67-4e08-9abe-748789572ad1___RS_HL%201881.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-26",
@@ -375,7 +565,17 @@
       "label": "Healthy raspberry",
       "crop_id": "raspberry",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-raspberry.webp",
+        "alt": "PlantVillage reference photo for Healthy raspberry.",
+        "title": "Raspberry — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Raspberry___healthy/7abacf3e-e438-471a-aacf-841a7e749d85___Mary_HL%206286.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-28",
@@ -425,7 +625,17 @@
       "label": "Healthy soybean",
       "crop_id": "soybean",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-soybean.webp",
+        "alt": "PlantVillage reference photo for Healthy soybean.",
+        "title": "Soybean — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Soybean___healthy/80337def-3852-4b5e-85be-67966825323e___RS_HL%203947.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-33",
@@ -445,7 +655,17 @@
       "label": "Healthy strawberry",
       "crop_id": "strawberry",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-strawberry.webp",
+        "alt": "PlantVillage reference photo for Healthy strawberry.",
+        "title": "Strawberry — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Strawberry___healthy/7d6ed1f3-f7c9-48a8-a363-bf2ea58f3f67___RS_HL%204839.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-35",
@@ -455,7 +675,17 @@
       "label": "Strawberry leaf scorch",
       "crop_id": "strawberry",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-strawberry-leaf-scorch.webp",
+        "alt": "PlantVillage reference photo for Strawberry leaf scorch.",
+        "title": "Strawberry — Leaf scorch",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Strawberry___Leaf_scorch/819b4b18-965d-4944-a857-588242863457___RS_L.Scorch%200872.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-36",
@@ -515,7 +745,17 @@
       "label": "Tomato bacterial spot",
       "crop_id": "tomato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-bacterial-spot.webp",
+        "alt": "PlantVillage reference photo for Tomato bacterial spot.",
+        "title": "Tomato — Bacterial spot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Bacterial_spot/86ab9425-c1a6-41e5-b626-0e63d5fe1706___GCREC_Bact.Sp%203836.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-42",
@@ -538,7 +778,17 @@
       "label": "Healthy tomato",
       "crop_id": "tomato",
       "kind": "healthy",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-healthy-tomato.webp",
+        "alt": "PlantVillage reference photo for Healthy tomato.",
+        "title": "Tomato — healthy",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___healthy/7beda862-3964-4839-9d08-b9b3fa27b028___RS_HL%209952.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-44",
@@ -561,7 +811,17 @@
       "label": "Tomato leaf mold",
       "crop_id": "tomato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-leaf-mold.webp",
+        "alt": "PlantVillage reference photo for Tomato leaf mold.",
+        "title": "Tomato — Leaf Mold",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Leaf_Mold/88e7f3bd-69e4-48b1-a6c4-10e5bded113a___Crnl_L.Mold%206514.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-46",
@@ -571,7 +831,17 @@
       "label": "Tomato mosaic virus",
       "crop_id": "tomato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-mosaic-virus.webp",
+        "alt": "PlantVillage reference photo for Tomato mosaic virus.",
+        "title": "Tomato — Tomato mosaic virus",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Tomato_mosaic_virus/79894594-feb4-46ca-830c-5f1cf5b11063___PSU_CG%202063.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-47",
@@ -581,7 +851,17 @@
       "label": "Tomato septoria leaf spot",
       "crop_id": "tomato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-septoria-leaf-spot.webp",
+        "alt": "PlantVillage reference photo for Tomato septoria leaf spot.",
+        "title": "Tomato — Septoria leaf spot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Septoria_leaf_spot/867fb710-fcd0-407b-ae58-1f04eb1db822___JR_Sept.L.S%202535.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-48",
@@ -591,7 +871,17 @@
       "label": "Tomato spider mites",
       "crop_id": "tomato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-spider-mites.webp",
+        "alt": "PlantVillage reference photo for Tomato spider mites.",
+        "title": "Tomato — Spider mites Two-spotted spider mite",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Spider_mites%20Two-spotted_spider_mite/82565e82-32e7-482c-a1ab-68f4853e5dcb___Com.G_SpM_FL%208836.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-49",
@@ -601,7 +891,17 @@
       "label": "Tomato target spot",
       "crop_id": "tomato",
       "kind": "disease",
-      "aliases": []
+      "aliases": [],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-target-spot.webp",
+        "alt": "PlantVillage reference photo for Tomato target spot.",
+        "title": "Tomato — Target Spot",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Target_Spot/84f8fd9a-fb45-4322-8ee3-17e42be6b0e0___Com.G_TgS_FL%209773.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     },
     {
       "id": "class-50",
@@ -613,7 +913,17 @@
       "kind": "disease",
       "aliases": [
         "TYLCV"
-      ]
+      ],
+      "reference_photo": {
+        "asset": "guide-reference-tomato-yellow-leaf-curl-virus.webp",
+        "alt": "PlantVillage reference photo for Tomato yellow leaf curl virus.",
+        "title": "Tomato — Tomato Yellow Leaf Curl Virus",
+        "credit": "PlantVillage dataset, David P. Hughes and Marcel Salathé. Archive by Sharada P. Mohanty and contributors.",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset/blob/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a/raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/7dd9970f-caea-4d86-9b4f-0347d34542ac___UF.GRC_YLCV_Lab%2009553.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized and converted to WebP. This version uses the same license."
+      }
     }
   ],
   "guides": [
@@ -818,6 +1128,133 @@
           "license": "CC0 1.0",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "changes": "Resized, metadata removed, and converted to WebP."
+        }
+      ]
+    },
+    {
+      "slug": "potato-early-blight",
+      "class_ids": [
+        "class-24"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension source. Ask a local adviser about conditions in your region."
+      },
+      "summary": "Early blight can produce ringed brown spots, particularly on older potato foliage.",
+      "symptoms": [
+        "Check the lower foliage for round, dark spots that develop darker rings.",
+        "As spotting increases, nearby leaf tissue can yellow or dry."
+      ],
+      "prevention": [
+        "Rotate away from potatoes and related crops between plantings.",
+        "Water near the base and space plants to help the foliage dry."
+      ],
+      "next_steps": [
+        "Compare several leaf ages and record where the spots first appeared.",
+        "Ask a local plant adviser for help if spots spread or appear on stems."
+      ],
+      "seek_help": "Contact a qualified local plant adviser if damage spreads, the plant declines, or the cause is unclear.",
+      "sources": [
+        {
+          "title": "Early blight in tomato and potato",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "potato-late-blight",
+      "class_ids": [
+        "class-26"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension source. Ask a local adviser about conditions in your region."
+      },
+      "summary": "Late blight can cause large irregular dark areas on potato leaves and may progress quickly.",
+      "symptoms": [
+        "Look for irregular olive or brown patches that extend across leaf veins.",
+        "During humid weather, pale growth can appear on the underside near the edge of a patch."
+      ],
+      "prevention": [
+        "Start with certified seed potatoes.",
+        "Follow local advisories and check the foliage during cool, wet weather."
+      ],
+      "next_steps": [
+        "Note when the damage appeared and take photos of both leaf surfaces.",
+        "Contact a qualified local plant adviser promptly if patches spread quickly."
+      ],
+      "seek_help": "Contact a qualified local plant adviser if damage spreads, the plant declines, or the cause is unclear.",
+      "sources": [
+        {
+          "title": "Late blight of tomato and potato",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight"
+        }
+      ],
+      "photos": [
+        {
+          "asset": "guide-potato-late.webp",
+          "alt": "Irregular brown patches on a potato leaf.",
+          "credit": "Mary Ann Hansen, Virginia Polytechnic Institute and State University, Bugwood.org",
+          "title": "Phytophthora infestans on potato leaf",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Phytophthora_infestans_on_potato_leaf.jpg",
+          "license": "CC BY 3.0 US",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/us/",
+          "changes": "Resized and converted to WebP."
+        }
+      ]
+    },
+    {
+      "slug": "squash-powdery-mildew",
+      "class_ids": [
+        "class-33"
+      ],
+      "publication": "preview",
+      "review": {
+        "source_checked_on": "2026-12-20",
+        "agronomic_approval_on": null,
+        "agronomic_reviewer": null,
+        "region": "United States extension source. Ask a local adviser about conditions in your region."
+      },
+      "summary": "Powdery mildew can leave white patches on the surface of squash and pumpkin leaves.",
+      "symptoms": [
+        "Look for patches with a powder-like surface on older foliage.",
+        "Patches can join, and affected leaves may yellow and dry."
+      ],
+      "prevention": [
+        "Choose resistant varieties where available.",
+        "Leave space between plants to improve air movement."
+      ],
+      "next_steps": [
+        "Compare the upper and lower surfaces of several leaves.",
+        "Ask a local plant adviser to confirm the cause if discoloration is widespread."
+      ],
+      "seek_help": "Contact a qualified local plant adviser if damage spreads, the plant declines, or the cause is unclear.",
+      "sources": [
+        {
+          "title": "Powdery mildew of cucurbits",
+          "publisher": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/powdery-mildew-of-cucurbits"
+        }
+      ],
+      "photos": [
+        {
+          "asset": "guide-squash-mildew.webp",
+          "alt": "Two pumpkin leaves shown side by side, with powdery white patches on the leaf at left.",
+          "credit": "Schlaghecken Josef",
+          "title": "Kürbis-Cucurbita-Echter Mehltau-Golovinomyces-4-JS",
+          "source_url": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbis-Cucurbita-Echter_Mehltau-Golovinomyces-4-JS.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "WebP version resized and shared under the same license."
         }
       ]
     }

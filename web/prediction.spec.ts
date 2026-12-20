@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { signInFixture } from './account-test-fixture'
+
+test.beforeEach(({ page }) => signInFixture(page))
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aJV0AAAAASUVORK5CYII=', 'base64')
 const route = '**/api/v1/predictions'

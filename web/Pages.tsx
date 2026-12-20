@@ -2,6 +2,7 @@ import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpenText, Bug, Camera, CircleHelp,
   FileText, Microscope, ShieldCheck, Sprout,
 } from 'lucide-react'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PhotoExample, PhotoPicker } from './PhotoPanel'
@@ -34,6 +35,7 @@ function Card({ to, title, description, children }: {
 }
 
 export function Home() {
+  const [scannedPhoto, setScannedPhoto] = useState<string>()
   return (
     <>
       <div className="hero-scene">
@@ -41,9 +43,9 @@ export function Home() {
           <div className="hero-content">
             <h1>Analyze <em>a leaf.</em></h1>
             <p className="hero-intro">Start with a clear photo of one leaf. Check the framing or try the sample.</p>
-            <PhotoPicker />
+            <PhotoPicker onScannedPhoto={setScannedPhoto} />
           </div>
-          <PhotoExample />
+          <PhotoExample scannedPhoto={scannedPhoto} />
         </div>
       </div>
       <section className="layout home-explore" aria-labelledby="explore-heading">
@@ -55,6 +57,13 @@ export function Home() {
           {homeLinks.map(({ to, title, description, Icon }) => (
             <Card key={to} to={to} title={title} description={description}><Icon size={22} aria-hidden="true" /></Card>
           ))}
+        </div>
+      </section>
+      <section className="layout home-contact" aria-labelledby="home-contact-heading">
+        <div className="info-panel">
+          <h2 id="home-contact-heading">Contact Us</h2>
+          <p>Get help with an account, photo upload, or project issue.</p>
+          <Link className="text-link" to="/contact">Contact options <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
     </>
@@ -148,7 +157,7 @@ export function Faq() {
         </details>
         <details>
           <summary>Why is analysis unavailable?</summary>
-          <p>Real analysis requires the opted-in local API. Open the setup guide if you’re running Leaf Lab on your computer, or use the illustrated sample in Detect.</p>
+          <p>Real analysis requires the opted-in local API. Sign in to use the local API. Open the setup guide if you’re running Leaf Lab on your computer, or try the illustrated sample.</p>
           <a className="text-link" href={projectUrl + '/tree/redesign/api#run-the-workflow-locally'}>Local API setup <ArrowUpRight size={16} aria-hidden="true" /></a>
         </details>
         <details>
@@ -191,6 +200,25 @@ export function Support() {
   )
 }
 
+export function Contact() {
+  return (
+    <ContentPage title="Contact Us" intro="Get help with Leaf Lab or report a software issue.">
+      <div className="project-panels">
+        <section className="info-panel">
+          <h2>Project feedback</h2>
+          <p>Share bugs and suggestions in the public project tracker. Use a short description and leave out private photos or account details.</p>
+          <a className="button primary" href={projectUrl + '/issues'}>Open GitHub issues <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </section>
+        <section className="info-panel">
+          <h2>Account and photo help</h2>
+          <Link className="text-link" to="/faq">Read the FAQ <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link className="text-link" to="/reset-password">Reset your password <ArrowRight size={16} aria-hidden="true" /></Link>
+        </section>
+      </div>
+    </ContentPage>
+  )
+}
+
 export function Privacy() {
   return (
     <ContentPage title="Privacy" intro="How the redesign handles photos, settings, and support.">
@@ -203,7 +231,7 @@ export function Privacy() {
         </section>
         <section className="info-panel">
           <h2>Settings and support</h2>
-          <p>The browser remembers your color theme on this device. Leaf Lab has no sign-in or in-app support form.</p>
+          <p>The browser remembers your color theme on this device. Leaf Lab stores your account and optional profile details in MongoDB and uses a browser session cookie. Google handles sign-in when you choose that option.</p>
           <p>The support link opens GitHub. Any issue you post there is public.</p>
           <Link className="text-link" to="/support">Open Support <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>

@@ -20,6 +20,7 @@ export const samplePrediction: Prediction = {
 type Outcome = { prediction: Prediction } | { error: string }
 
 const errorMessages: Readonly<Record<number, string>> = {
+  401: 'Your sign-in expired. Sign in again to analyze the photo.',
   400: 'We couldn’t read this photo or crop selection. Check both and try again.',
   413: 'Choose a photo up to 10 MB and under 20 megapixels.',
   415: 'Choose one still JPEG, PNG, or WebP photo.',
@@ -58,6 +59,7 @@ export async function requestPrediction(file: File, crop: string, signal: AbortS
   try {
     response = await fetch('/api/v1/predictions', {
       method: 'POST',
+      credentials: 'same-origin',
       body: form,
       signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
     })
