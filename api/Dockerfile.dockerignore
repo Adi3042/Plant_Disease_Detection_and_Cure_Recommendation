@@ -13,10 +13,15 @@
 !docs/baseline/model-manifest.json
 !saved_models/
 !saved_models/Disease_Classifier.tflite
+# Open the web directory, then allow only build inputs from it.
 !web/
+web/*
 !web/*.css
 !web/*.html
-!web/*.json
+!web/catalog-v0.4.json
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
 !web/*.ts
 !web/*.tsx
 !web/*.webp
