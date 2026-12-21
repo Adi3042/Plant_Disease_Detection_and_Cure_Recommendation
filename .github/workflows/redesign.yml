@@ -46,6 +46,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Simulate the host launcher that caused the Windows Docker build to fail.
+          rm web/node_modules/.bin/tsc
+          printf '#!/bin/sh\nexec node.exe "$@"\n' > web/node_modules/.bin/tsc
+          chmod +x web/node_modules/.bin/tsc
           docker build --platform linux/amd64 -f api/Dockerfile -t leaf-lab:ci .
           image_id=$(docker image inspect leaf-lab:ci --format '{{.Id}}')
           printf 'Source: %s\nLocal image ID: %s\n' "$GITHUB_SHA" "$image_id" >> "$GITHUB_STEP_SUMMARY"
