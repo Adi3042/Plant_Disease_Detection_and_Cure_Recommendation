@@ -40,7 +40,8 @@ def verify_sources(model):
     check(model_file.stat().st_size == model["size_bytes"], "Model size changed")
     check(hashlib.sha256(model_file.read_bytes()).hexdigest() == model["sha256"], "Model SHA-256 changed")
 
-    source = ast.parse((ROOT / "utils.py").read_text(encoding="utf-8"))
+    # The legacy adapter lives in the pinned baseline commit.
+    source = ast.parse(git("show", f"{model['source_commit']}:utils.py"))
     assignment = next(
         node for node in source.body if isinstance(node, ast.Assign)
         and any(isinstance(target, ast.Name) and target.id == "class_names" for target in node.targets)
@@ -67,7 +68,7 @@ def verify_sources(model):
 def verify_assets(model):
     prefix = "static/assets/diseases/"
     tracked = set(git("ls-tree", "-r", "--name-only", model["source_commit"]).splitlines())
-    guide = (ROOT / "static" / "javascript" / "disease_info.js").read_text(encoding="utf-8")
+    guide = git("show", f"{model['source_commit']}:static/javascript/disease_info.js")
     references = {}
     for name, images in re.findall(r'name:\s*"([^"]+)"\s*,\s*images:\s*\[([^\]]+)\]', guide):
         for image in re.findall(r'"([^"]+)"', images):
@@ -99,10 +100,9 @@ def verify_assets(model):
             check(any(p.startswith(path) for p in tracked), f"Excluded asset path missing: {path}")
         else:
             check(path in tracked, f"Asset path missing from baseline: {path}")
-            check((ROOT / path).is_file(), f"Asset missing from checkout: {path}")
 
     case_mismatches = sum(row["path_status"] == "case_mismatch" for row in gallery)
-    print(f"{len(gallery)} gallery paths verified. {case_mismatches} legacy references differ by case.")
+    print(f"{len(gallery)} baseline gallery paths verified. {case_mismatches} legacy references differ by case.")
 
 
 def probe(model, source, runtime):
@@ -139,7 +139,7 @@ def probe(model, source, runtime):
         node for node in source.body
         if isinstance(node, ast.FunctionDef) and node.name in {"predict", "load_tflite_model"}
     ]
-    exec(compile(ast.Module(body=definitions, type_ignores=[]), str(ROOT / "utils.py"), "exec"), env)
+    exec(compile(ast.Module(body=definitions, type_ignores=[]), "legacy utils.py", "exec"), env)
 
     y, x = np.indices((173, 211))
     pattern = np.stack(((x * 19 + y * 7) % 256, (x * 3) % 256, (y * 5) % 256), axis=-1).astype(np.uint8)
