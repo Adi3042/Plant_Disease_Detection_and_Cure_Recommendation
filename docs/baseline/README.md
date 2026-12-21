@@ -51,6 +51,10 @@ The redesigned app should omit a headline accuracy figure until evaluation of th
 
 ## Assets and legacy app
 
+The [pinned baseline commit](https://github.com/Adi3042/Plant_Disease_Detection_and_Cure_Recommendation/tree/1d57c74783654be98ebd44896018aae021232edd)
+contains the Flask app, its templates and static assets, and the legacy inference adapter.
+The verifier reads those archived files through Git. Use a full clone to run the baseline checks.
+
 - All 114 leaf images across 14 crop folders decoded as JPEGs. Thirteen literals in
   `static/javascript/disease_info.js` differ in filename case. The manifest records each literal and its
   case-correct target. The candidate mapping covers 38 model indexes. No legacy gallery entry was found for
