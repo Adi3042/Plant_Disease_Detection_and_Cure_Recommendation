@@ -50,10 +50,15 @@ jobs:
           image_id=$(docker image inspect leaf-lab:ci --format '{{.Id}}')
           printf 'Source: %s\nLocal image ID: %s\n' "$GITHUB_SHA" "$image_id" >> "$GITHUB_STEP_SUMMARY"
 
-          container=$(docker run --rm --detach -p 127.0.0.1:8080:8090 \
+          container=$(docker run --detach -p 127.0.0.1:8080:8090 \
             --env PORT=8090 --env LEAF_LAB_STAGING_INFERENCE=1 leaf-lab:ci)
-          trap 'docker logs "$container"; docker stop "$container"' EXIT
+          cleanup() {
+            docker logs "$container" || true
+            docker inspect "$container" --format '{{json .State}}' || true
+            docker rm --force "$container" > /dev/null || true
+          }
+          trap cleanup EXIT
           test "$(docker exec "$container" id -u)" = 10001
-          curl --fail --silent --show-error --retry 20 --retry-connrefused \
-            --retry-delay 1 http://127.0.0.1:8080/readyz
+          curl --fail --silent --show-error --retry 30 --retry-all-errors \
+            --retry-delay 1 --max-time 2 http://127.0.0.1:8080/readyz
           uv run --locked --project api python -m api.check_staging
