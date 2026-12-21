@@ -97,7 +97,7 @@ Open [the development app](http://localhost:5173/). The Vite server forwards pre
 | Model | [`Disease_Classifier.tflite`](saved_models/Disease_Classifier.tflite) with a 128 × 128 RGB input and 51 ordered outputs |
 | Disease library | Versioned [catalog](web/catalog-v0.4.json) with stable IDs, reference photo credits, and guide publication status |
 | Verification | GitHub Actions checks the baseline, runs API and browser tests, and builds and smokes the Linux Docker image |
-| Research baseline | [Model manifest and audit](docs/baseline/README.md), [original notebooks](Notebooks/), and preserved legacy Flask files |
+| Research baseline | [Model manifest and audit](docs/baseline/README.md), [original notebooks](Notebooks/), and the [legacy Flask snapshot](https://github.com/Adi3042/Plant_Disease_Detection_and_Cure_Recommendation/tree/1d57c74783654be98ebd44896018aae021232edd) |
 
 The file-picker preview lives in the browser. A real analysis submits the image to the local API for the duration of the request. The model returns a class match or an uncertain result. Guide text follows its review and publication status. Interpret results as a starting point for checking symptoms.
 
