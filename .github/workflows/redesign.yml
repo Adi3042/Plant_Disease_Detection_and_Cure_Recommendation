@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # The baseline verifier reads the original commit tree.
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
