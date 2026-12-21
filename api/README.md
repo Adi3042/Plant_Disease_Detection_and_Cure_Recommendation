@@ -4,6 +4,8 @@ D-01, T-01, F-01, F-02, and F-03 connect the responsive shell to a loopback-only
 preview. The app uses the original 51-class TFLite artifact. The dataset, notebooks, class order,
 and stored artifacts remain at their baselines.
 
+See [v0.9 staging](STAGING.md) for the packaged service, smoke checks, and release gates.
+
 ## Run the workflow locally
 
 Use Node.js 22.12 or newer and Python 3.12 with [uv](https://docs.astral.sh/uv/getting-started/installation/).
